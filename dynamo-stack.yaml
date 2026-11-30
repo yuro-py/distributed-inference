@@ -1,0 +1,215 @@
+# 1. Prometheus ConfigMap
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: default
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 2s
+      evaluation_interval: 2s
+    scrape_configs:
+      - job_name: 'dynamo-metrics'
+        static_configs:
+          - targets: ['dynamo-frontend-service.default.svc.cluster.local:8000']
+---
+# 2. SGLang Worker Headless Service (for ZMQ + Engine)
+apiVersion: v1
+kind: Service
+metadata:
+  name: sglang-worker-service
+  namespace: default
+spec:
+  clusterIP: None
+  ports:
+    - port: 30001
+      name: http-engine
+    - port: 5557
+      name: zmq-kv
+  selector:
+    app: sglang-worker
+---
+# 3. Dynamo Frontend Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: dynamo-frontend-service
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8000
+      targetPort: 8000
+      name: http-api
+  selector:
+    app: dynamo-frontend
+---
+# 4. Prometheus Deployment & Service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+    spec:
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v2.45.0
+          args:
+            - "--config.file=/etc/prometheus/prometheus.yml"
+            - "--storage.tsdb.path=/prometheus"
+          ports:
+            - containerPort: 9090
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/prometheus
+      volumes:
+        - name: config-volume
+          configMap:
+            name: prometheus-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus-service
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+    - port: 9090
+      targetPort: 9090
+  selector:
+    app: prometheus
+---
+# 5. SGLang Worker Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sglang-worker
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sglang-worker
+  template:
+    metadata:
+      labels:
+        app: sglang-worker
+    spec:
+      containers:
+        - name: sglang-engine
+          image: dynamo-runtime:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MODEL
+              value: "Qwen/Qwen2.5-0.5B-Instruct-GPTQ-Int4"
+          command: ["python3", "-m", "dynamo.sglang"]
+          args:
+            - "--model-path"
+            - "$(MODEL)"
+            - "--kv-cache-dtype"
+            - "fp8_e5m2"
+            - "--mem-fraction-static"
+            - "0.30"
+            - "--disable-cuda-graph"
+            - "--max-total-tokens"
+            - "1024"
+            - "--port"
+            - "30001"
+            - "--kv-events-config"
+            - '{"publisher":"zmq","topic":"kv-events","endpoint":"tcp://*:5557"}'
+          ports:
+            - containerPort: 30001
+              name: http-engine
+            - containerPort: 5557
+              name: zmq-kv
+          resources:
+            limits:
+              nvidia.com/gpu: "1"
+              memory: "3Gi"
+---
+# 6. Dynamo Frontend Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dynamo-frontend
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dynamo-frontend
+  template:
+    metadata:
+      labels:
+        app: dynamo-frontend
+    spec:
+      containers:
+        - name: dynamo-router
+          image: dynamo-runtime:latest
+          imagePullPolicy: IfNotPresent
+          command: ["python3", "-m", "dynamo.frontend"]
+          args:
+            - "--router-mode"
+            - "kv"
+            - "--http-port"
+            - "8000"
+            - "--worker-endpoints"
+            - "http://sglang-worker-service:30001"
+            - "--kv-event-endpoints"
+            - "tcp://sglang-worker-service:5557"
+          ports:
+            - containerPort: 8000
+              name: http-api
+          resources:
+            limits:
+              cpu: "2"
+              memory: "2Gi"
+---
+# 7. KEDA ScaledObject
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: sglang-worker-autoscaler
+  namespace: default
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: sglang-worker
+  minReplicaCount: 1
+  maxReplicaCount: 2
+  cooldownPeriod: 15
+  pollingInterval: 2
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 0
+          policies:
+            - type: Percent
+              value: 100
+              periodSeconds: 15
+        scaleDown:
+          stabilizationWindowSeconds: 15
+          policies:
+            - type: Percent
+              value: 100
+              periodSeconds: 15
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus-service.default.svc.cluster.local:9090
+        metricName: dynamo_frontend_queued_requests
+        query: sum(dynamo_frontend_queued_requests)
+        threshold: "2"

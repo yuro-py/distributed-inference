@@ -1,0 +1,28 @@
+IF:-
+rdx@system ~/Projects  ● $ docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+rdx@system ~/Projects  ● $ 
+
+
+THEN:-
+rdx@system ~/Projects  ● $ docker update --restart unless-stopped dynamo-runtime dynamo-etcd dynamo-nats
+dynamo-runtime
+dynamo-etcd
+dynamo-nat
+
+rdx@system ~/Projects  ● $ docker start dynamo-runtime dynamo-etcd dynamo-nats
+dynamo-runtime
+dynamo-etcd
+dynamo-nats
+
+DONE:-
+rdx@system ~/Projects  ● $ docker ps
+CONTAINER ID   IMAGE                         COMMAND                  CREATED        STATUS         PORTS                                                             NAMES
+c81f02b2fc31   lmsysorg/sglang:latest        "/opt/nvidia/nvidia_…"   46 hours ago   Up 9 seconds   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp                       dynamo-runtime
+b37bd46ed129   nats:2.10-alpine              "docker-entrypoint.s…"   3 days ago     Up 2 seconds   6222/tcp, 0.0.0.0:4222->4222/tcp, [::]:4222->4222/tcp, 8222/tcp   dynamo-nats
+db39d2909893   quay.io/coreos/etcd:v3.5.11   "etcd --listen-clien…"   3 days ago     Up 3 seconds   0.0.0.0:2379-2380->2379-2380/tcp, [::]:2379-2380->2379-2380/tcp   dynamo-etcd
+
+rdx@system ~/Projects  ● $ docker exec -it dynamo-runtime bash
+groups: cannot find name for group ID 983
+root@c81f02b2fc31:/sgl-workspace/sglang# 

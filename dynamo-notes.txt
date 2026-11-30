@@ -1,0 +1,87 @@
+DYNAMO:-
+
+dynamo is for accelerating distributed inference at scale.
+key areas to focus on:-
+  a. job scheduling -> kv-aware routing and smart planning
+  b. memory management -> avoid kv recomputation
+  c. data transfer -> low latency transfer of any interconnect(NIXL library)
+  d. disaggregated serving -> decouples prefill and decode(depends upon concrete implementation of other three)
+
+---------------------------------------
+disaggregation:-
+prefill node w/ worker(s) | parallelism 1
+⏬KV
+decode node w/ worker(s) | parallelism 2
+
+good for:-
+a. massive models
+b. many gpus
+c. long sequences
+
+sla-based optimizations:-
+a. lower ttft -> more prefill workers
+b. lower itl -> more decode workers
+c. output throughput -> tradeoff prefill/decode workers
+d. cut costs -> different gpu SKUs
+
+---------------------------------------
+
+memory management:-
+HBM <-> CPU RAM <-> SSD <-> Network Storage
+
+evicts/demotes/fetches based upon recency/priority
+a. multiturn long context conversations
+b. tool calls take time, right before it needs the kv cache, it can fetch again
+
+---------------------------------------
+
+data transfer(NIXL : NVIDIA Inference TranXfer Library):-
+HBM <-> CPU RAM <-> SSD <-> Network Storage
+
+a. low-latency transfers between nodes
+b. dynamicity(removing/adding workers) requires transfer of storage
+
+---------------------------------------
+
+inference serving:-
+a. frontend
+b. core
+c. backend
+key challenges : single node performance
+
+distributed inference serving:-
+a. frontend
+b. router
+c. load balancer(s)
+d. workers
+e. distributed runtime
+
+---------------------------------------
+
+architecture:-
+a. frontend(api server) : rust async engine, rust core
+  registers and watches for router to become available
+b. router : python/rust async engine, rust core
+  registers and watches for workers to become available
+c. workers : python/rust async engine, rust core
+  registers and initialized the llm async engine
+
+interconnection between above three:-
+a. discovery configuration -> etcd
+b. requests -> nats.io / direct tcp
+c. events -> nats.io
+d. data -> NIXL
+=============REQUIRES TABLE=============
+
+---------------------------------------
+
+LLM Serving with Dynamo:-
+1. install from pip
+2. dynamo run out=vllm org/model-name
+3. dynamo serve graphs.agg:Frontend -f configs/agg/yaml -- VllmWorker.ServiceArgs.workers 4
+4. dynamo build --containerize hello_world:Frontend
+5. dynamo deploy -> deploy the container on kubernetes
+
+---------------------------------------
+
+Tutorials:-
