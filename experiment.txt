@@ -1,0 +1,23 @@
+Shared workload experiments(AgentX & Profiling Suite):-
+1. Agentic Context & Tool-Call Graphs (W1): Multi-turn dependency graphs with 16K–32K context windows, nested tool calls, subagent branches, and dynamic response delays.
+2. 75% Shared Prefix Reuse Sweep (W2): High-density prompt prefix sharing across multi-turn agent iterations to stress-test cache tiering and routing.
+3. Concurrency Burst Sweeps (W3): Concurrent request sweeps (concurrency 1 to 32) evaluating system behavior under severe VRAM and memory-bandwidth pressure.
+4. Target Telemetry & Goodput SLAs (W4): Time-to-First-Token (TTFT), p90 Inter-Token Latency (ITL / interactivity), output tokens/sec/GPU, and L1/L2/L3 cache hit percentages.
+
+Shared Architectural & Infrastructure Optimizations:-
+1. Precision Policy (S1): Standardized INT4 AWQ execution as primary target across models, activations, weights, and KV caches, with BF16 used strictly as fallback.
+2. SGLang HiCache L2 Tiering (S2): System DRAM offloading using write_back eviction paired with GPU-assisted I/O kernels to minimize PCIe transfer overhead.
+3. Mooncake L3 Cluster KV Pool (S3): Cluster-wide host memory pool enabling cross-instance prefix sharing and TP-rank consensus prefetching.
+4. Software-Based NIXL Data Plane (S4): Pod-native secondary networking (hostNetwork: false) using Multus CNI, MacVLAN, and NV-IPAM, transferring KV states over Soft-RoCE (rdma_rxe), UCX-CUDA (PCIe shared memory), and TCP/IP fallback.
+5. Dynamo Prefix Router (S5): Dynamic KV insertion/eviction tracking to route incoming multi-turn prompts to the worker holding the matching prefix.
+
+Dimension-Specific Optimization Modules:-
+1. Dimension 1 (Sparse MoE Disaggregated Routing):
+    a. Expert Parallelism (EP=2): Token dispatch across dual-GPU pairs over PCIe Gen4.
+    b. Dual State NIXL Transport: Unified handoff of standard attention KV caches alongside recurrent/SSM linear states over Soft-RoCE/UCX-CUDA.
+2. Dimension 2 (Dense Disaggregated Routing & Autoscaling):
+    a. Asymmetric P/D Split Tuning: Comparative evaluation of 1P3D, 2P2D, and 3P1D worker configurations on 4 GPUs.
+    b. KEDA Queue-Depth Autoscaling: Dynamic worker replica expansion (1→3 workers) driven by Prometheus PodMonitor queue metrics with strict maxReplicaCount guardrails.
+3. Dimension 3 (Aggregated TP=4 & Compressed KV / MLA):
+    a. Multi-Head Latent Attention (MLA): Low-rank latent vector compression(c_KV) to reduce KV cache size and PCIe transfer payloads compared to standard GQA.
+    b. PCIe TP=4 AllReduce Overhead Tuning: Evaluation of Tensor Parallel AllReduce communication latencies across 4× RTX 3090 GPUs without NVSwitch.
