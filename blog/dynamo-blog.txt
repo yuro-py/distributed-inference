@@ -1,4 +1,65 @@
 Architecture:-
+NVIDIA Dynamo is an open source distributed inference framework introduced in 2025. The three main functions of dynamo are : request execution, service discovery and event delivery. Dynamo makes them all work together in a seamless manner.
+
+It supports running multiple instances of an inference engine, called workers, and depending upon the configuration, every worker can either have same roles(aggregation) or each worker group can have two distinct roles(disaggregation).
+
+
+
+
+
+
+
+
+
+
+
+
+We will go through the flow of a single request assuming lower cache hit rate:-
+1. Request : Client sends an api request to the dynamo frontend which supports openai compatible api endpoint on port 8000.
+2. Preprocess : The frontend applies chat template, tokenizes and validates the request.
+3. Route to prefill : PrefillRouter selects a prefill worker using kv-aware routing or load balancing.
+
+Prefill:-
+4. Prefill : Prefill worker computes the input prompt and generates kv cache.
+5. Return metadata : Prefill worker returns disaggregated_params with backend/engine specific metadata.
+
+Decode:-
+6. Route to decode : PrefillRouter injects the output of prefill worker into the decode request and routes it to the decode worker.
+7. KV transfer : NIXL transfers kv from prefill worker to the decode worker gpu-to-gpu without relying on the network.
+
+Completion:-
+8. Decode : Decode worker generates new tokens.
+9. Response : Generated tokens are streamed back to the frontend for detokenization and delivery to the client.
+---------
+Distributed runtime:-
+Every process creates its own DistributedRuntime, they are : discovert, endpoint registration, request transport & lifecycle management.
+
+The services are organized into four levels:-
+a. DistributedRuntime : owns the record of all endpoint and service connections, background tasks and cancelletion.
+b. Namespace : assuming there's a multi-model deployment, the model group gets assigned a namespace, as the name suggests.
+c. Component : keeps prefill and decode workers seperate in the registry.
+d. Endpoint : exposes network services
+
+A client api resolves the desired endpoint path using "namespace.component.endpoint".
+---------
+Local Worker inhibition:-
+If a routed request fails in a given worker, it's not instantly removed from the system, the system temporarily keeps it available given a time threshold DYN_RUNTIME_INHIBITED_DURATION_SECS in which it tries to recover the worker, and as the time runs out, it removes it from service discovery and deregisters the endpoint.
+---------
+Communication Planes:-
+Dynamo uses seperate planes for discovery, requests and events.
+
+Discovery plane : After starting, the workers register their endpoints and the clients watch it for membership changes. DYN_DISCOVERY_BACKEND can setup the plane using either etcd or Dynamo Operator with kubernetes.
+
+Requests plane : This plane carries RPC format traffic messages between dynamo components. DYN_REQUEST_PLANE selects the transport mode : 1. tcp by default 2. NATS if applied, or fallbacks to tcp if unavailable.
+
+Event plane : kv aware routing depends upon the dynamo frontend being able to access kv related events from the workers. We can employ DYN_EVENT_PLANE to either use the default ZMQ or NATS for kv event and individual worker telemetry sharing.
+If dynamo frontend has started with kv aware routing, we need to start the workers with the ability to be able to publish kv events too. As for sglang, add this while starting the worker : --kv-events-config '{"publisher":"zmq","topic":"kv-events","endpoint":"tcp://*:5558"}'.
+
+
+
+
+
+
 
 -------------------------------------------------
 Disaggregated Serving:
@@ -55,3 +116,49 @@ There's no one size fits all configuration for each pool, it depends upon the pr
 
 3. Capacity effects of disaggregation -> at low concurrency, an aggregated setup is beneficial as it avoids transfer overhead and pool scaling/recovery overhead.
 at high load, disaggregation helps in deleting head-of-line blocking issue because prefill and decode happens seperately.
+
+
+
+
+
+
+-------------------------------------------------
+KV-AWARE routing:-
+Why Naive routing fails?
+
+Round robin ---> sends request 1 -> worker 1, request 2 -> worker 2, request 3 -> worker 3
+
+This method fails because a worker that could have skipped 80% prefill has to recompute the whole request even if the other worker has already computed it and could have processed that request faster.
+
+Load balancing only: fixes overloading problem but recomputation of cache is still an unfixed problem.
+
+naive cache-affinity ---> it sends the request to whichever worker has the most matching prefix cached but ignores load entirely.
+
+Two identical prompts can cost wildly different on two different workers. Identical model copies are created inside several GPU's, each GPU has it's own worker. Suppose worker 1 has already stored prefix cache from the incoming request but the worker 2 has no prefix cache stored. In this case, choosing worker 2 is expensive and will cost us recomputation of the request that has been already computed and stored as cache in worker 1. The other factor is load balance, worker 1 can be equipped with request while the worker 2 one is free, in this case choosing worker 2 is cost effective.
+
+
+KV state is a snapshot map of which prefix blocks a given worker currently holds in GPU memory. It maintains a shadow copy of the entire prefix tree, so whenever a new request arrives, it can instantly determine how much prefix cache the request shares with the worker.
+
+KV event is a notification a worker emits whenever its cache changes. It is of two types:-
+a. stored : we hold KV for these tokens
+b. removed : we evicted these blocks
+
+This is the update that takes places after every prefill when the blocks are written as cache changes constantly.
+
+
+
+The feedback loop:-
+Request arrives -> Frontend -> tokenizes the request -> normalizes identical prompts to look identical to cache index -> sent to router.
+
+KV cache index reports number of request's prefix already held by a particular worker. This acts like a reuse signal.
+
+Active load tracker prevents the router from piling onto any worker that is already busy.
+
+Router:-
+> filters ( drops ineligible workers i.e. unhealthy, no capacity, etc)
+
+> Score each worker based on cache reuse and projected decode load.
+
+> Selects the lowest-cost worker with the most cache reuse but also less loaded worker.
+
+The selected worker writes the new KV state  and may evict the old KV state to make room for the new ones as GPU is finite. All these are followed by KV events which updates the shadow map to reality again as KV cache is constantly being updated and needs to be updated with the shadow map.

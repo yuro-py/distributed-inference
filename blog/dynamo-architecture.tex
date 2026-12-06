@@ -1,0 +1,336 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- Layout & Geometry ---
+\usepackage[a4paper, margin=2.4cm, headheight=14pt]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{parskip}
+
+% --- Graphics & Color Palette ---
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[dvipsnames, svgnames]{xcolor}
+
+\definecolor{PrimaryDark}{HTML}{0F172A}    % Deep Slate
+\definecolor{AccentGreen}{HTML}{76B900}    % NVIDIA Green Accent
+\definecolor{AccentBlue}{HTML}{1D4ED8}     % Clean Technical Blue
+\definecolor{MutedText}{HTML}{475569}      % Slate Gray
+\definecolor{CodeBg}{HTML}{F8FAFC}         % Light Code Background
+\definecolor{CodeBorder}{HTML}{E2E8F0}     % Subtle Border Gray
+\definecolor{RuleGray}{HTML}{CBD5E1}       % Divider Line
+
+% --- Typography, Headers & Lists ---
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage[colorlinks=true, linkcolor=AccentBlue, urlcolor=AccentBlue]{hyperref}
+
+% --- Section Styling ---
+\titleformat{\section}
+  {\Large\bfseries\color{PrimaryDark}}
+  {\thesection.}{0.6em}{}
+  [\vspace{2pt}\color{RuleGray}\titlerule]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{PrimaryDark}}
+  {\thesubsection}{0.5em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{MutedText}}
+  {}{0em}{}
+
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\color{MutedText}\textsc{NVIDIA Dynamo — Distributed Inference Architecture}}
+\rhead{\small\color{MutedText}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+
+% --- Code Listing Styling ---
+\lstset{
+  basicstyle=\ttfamily\small\color{PrimaryDark},
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{CodeBorder},
+  breaklines=true,
+  breakatwhitespace=false,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  aboveskip=10pt,
+  belowskip=10pt,
+  showstringspaces=false,
+  columns=flexible
+}
+
+% --- Caption Styling ---
+\captionsetup{
+  font={small, color=MutedText},
+  labelfont={bf, color=PrimaryDark},
+  margin=10pt
+}
+
+% --- Inline Code Helper ---
+\newcommand{\inlinecode}[1]{\colorbox{CodeBg}{\texttt{\small #1}}}
+
+% ==============================================================================
+\begin{document}
+
+% --- Title Block ---
+\begin{flushleft}
+  {\color{AccentGreen}\rule{3.5cm}{2.5pt}}\\[8pt]
+  {\huge\bfseries\color{PrimaryDark} NVIDIA Dynamo: Distributed Inference \& Disaggregated Serving}\\[6pt]
+  {\large\color{MutedText} Architecture, Request Lifecycle, KV-Aware Routing, and Observability}\\[10pt]
+  {\small\color{MutedText} Authors: 
+    \href{https://github.com/yuro-py}{\texttt{github.com/yuro-py}} \quad \textbullet \quad 
+    \href{https://github.com/softmaxxer101}{\texttt{github.com/softmaxxer101}}
+  }\\[10pt]
+  {\color{RuleGray}\rule{\textwidth}{0.6pt}}
+\end{flushleft}
+\vspace{6pt}
+
+% ==============================================================================
+\section{Introduction}
+
+NVIDIA Dynamo is an open source distributed inference framework introduced in 2025. The three main functions of dynamo are: request execution, service discovery and event delivery. Dynamo makes them all work together in a seamless manner.
+
+It supports running multiple instances of an inference engine, called workers, and depending upon the configuration, every worker can either have same roles (aggregation) or each worker group can have two distinct roles (disaggregation) representing the two different phases of inference.
+
+The two phases of LLM inference: prefill, which is for generating kv cache, and decode, which is for generating a new token based upon the generated kv cache, both demand different gpu resources.
+
+Prefill is compute bound as it has to process a massive input prompt with multiple tokens and produce the first token, and takes up the significant duration in TTFT. Decode is memory-bandwidth bound as it has to read a lot of past kv cache from memory, and the speed is measured in Throughput or tok/s.
+
+Disaggregating both the phases into separate requirement-optimized engine instances on different GPUs allows for resource-based hardware allocation, managed scalability and overall enhanced performance.
+
+NVIDIA Dynamo supports disaggregated serving for supported backend inference engines.
+
+We start the frontend server in kv aware routing mode:
+
+\begin{lstlisting}[language=bash]
+python3 -m dynamo.frontend --router-mode kv --http-port 8000
+\end{lstlisting}
+
+% ==============================================================================
+\section{Lifecycle of a Request}
+
+We will go through the flow of a single request assuming lower cache hit rate:
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=4pt]
+  \item \textbf{Request:} Client sends an api request to the dynamo frontend which supports openai compatible api endpoint on port 8000.
+  \item \textbf{Preprocess:} The frontend applies chat template, tokenizes and validates the request.
+  \item \textbf{Route to prefill:} PrefillRouter selects a prefill worker using kv-aware routing or load balancing.
+\end{enumerate}
+
+\subsection{Prefill}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=4pt, start=4]
+  \item \textbf{Prefill:} Prefill worker computes the input prompt and generates kv cache.
+  \item \textbf{Return metadata:} Prefill worker returns \inlinecode{disaggregated\_params} with backend/engine specific metadata.
+\end{enumerate}
+
+\subsection{Decode}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=4pt, start=6]
+  \item \textbf{Route to decode:} PrefillRouter injects the output of prefill worker into the decode request and routes it to the decode worker.
+  \item \textbf{KV transfer:} NIXL transfers kv from prefill worker to the decode worker gpu-to-gpu without relying on the network.
+\end{enumerate}
+
+\subsection{Completion}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=4pt, start=8]
+  \item \textbf{Decode:} Decode worker generates new tokens.
+  \item \textbf{Response:} Generated tokens are streamed back to the frontend for detokenization and delivery to the client.
+\end{enumerate}
+
+% ==============================================================================
+\section{Distributed Runtime}
+
+Every process creates its own DistributedRuntime, they are: discovery, endpoint registration, request transport \& lifecycle management.
+
+The services are organized into four levels:
+
+\begin{enumerate}[label=\alph*., leftmargin=1.8em, itemsep=4pt]
+  \item \textbf{DistributedRuntime:} owns the record of all endpoint and service connections, background tasks and cancellation.
+  \item \textbf{Namespace:} assuming there's a multi-model deployment, the model group gets assigned a namespace, as the name suggests.
+  \item \textbf{Component:} keeps prefill and decode workers separate in the registry.
+  \item \textbf{Endpoint:} exposes network services.
+\end{enumerate}
+
+A client api resolves the desired endpoint path using \inlinecode{"namespace.component.endpoint"}.
+
+% ==============================================================================
+\section{Local Worker Inhibition}
+
+If a routed request fails in a given worker, it's not instantly removed from the system, the system temporarily keeps it available given a time threshold \inlinecode{DYN\_RUNTIME\_INHIBITED\_DURATION\_SECS} in which it tries to recover the worker, and as the time runs out, it removes it from service discovery and deregisters the endpoint.
+
+% ==============================================================================
+\section{Communication Planes}
+
+Dynamo uses separate planes for discovery, requests and events.
+
+\textbf{Discovery plane:} After starting, the workers register their endpoints and the clients watch it for membership changes. \inlinecode{DYN\_DISCOVERY\_BACKEND} can setup the plane using either etcd or Dynamo Operator with kubernetes.
+
+\textbf{Requests plane:} This plane carries RPC format traffic messages between dynamo components. \inlinecode{DYN\_REQUEST\_PLANE} selects the transport mode: 1. tcp by default 2. NATS if applied, or fallbacks to tcp if unavailable.
+
+\textbf{Event plane:} kv aware routing depends upon the dynamo frontend being able to access kv related events from the workers. We can employ \inlinecode{DYN\_EVENT\_PLANE} to either use the default ZMQ or NATS for kv event and individual worker telemetry sharing.
+
+If dynamo frontend has started with kv aware routing, we need to start the workers with the ability to be able to publish kv events too. As for sglang, add this while starting the worker with port 5557:
+
+\begin{lstlisting}[language=bash]
+--kv-events-config '{"publisher":"zmq","topic":"kv-events","endpoint":"tcp://*:5557"}'
+\end{lstlisting}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{image_f6edf2.png}
+  \caption{NVIDIA Dynamo Disaggregated Serving Architecture and Control Planes.}
+  \label{fig:architecture-diagram}
+\end{figure}
+
+% ==============================================================================
+\section{Disaggregated Serving}
+
+\subsection{Disaggregation Workflow in Dynamo}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=4pt]
+  \item Prefill worker computes the prefill tokens and generates KV cache.
+  \item The KV cache is transferred to the Decode worker.
+  \item Decode worker computes the decode phase.
+\end{enumerate}
+
+Efficient KV transferring is the key to the performance gains of disaggregation in dynamo. Dynamo uses NIXL state transfer library to transfer KV cache directly from the vram of prefill GPU to the vram of the decode gpu without interfering amidst the running requests.
+
+Start a single worker like this:
+
+\begin{lstlisting}[language=bash]
+python3 -m dynamo.sglang --model-path "$MODEL" --mem-fraction-static 0.80 --max-total-tokens 2048 --port 30001 --kv-events-config '{"publisher":"zmq","topic":"kv-events","endpoint":"tcp://*:5557"}'
+\end{lstlisting}
+
+\subsection{Router Orchestration}
+
+The disaggregated serving flow is orchestrated by ``PrefillRoute''.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{image_f6ee13.png}
+  \caption{NVIDIA Dynamo Router Orchestration Sequence Diagram.}
+  \label{fig:workflow-diagram}
+\end{figure}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=4pt]
+  \item \textbf{Worker selection:} through kv-aware routing mechanism, a worker is selected based on which worker has the most cache available for the current request, and the current load upon each worker.
+  \item \textbf{Decode Routing:} The PrefillRouter injects the prefill resulting kv cache into the decode request and then routes it towards decode worker.
+  \item \textbf{KV transfer:} The decode worker gets the transfer metadata from PrefillRouter and receives the kv cache from the prefill worker. NIXL handles the transfer from worker to worker from their gpu to gpu using the optimal available transport eg: NVlink, Infiniband/UCX etc).
+\end{enumerate}
+
+\subsection{Transfer Metadata is Backend-Specific}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=4pt]
+  \item \textbf{SGlang} $\rightarrow$ Uses \inlinecode{bootstrap\_info} to send host, port and \inlinecode{room\_id}.
+  \item \textbf{vLLM} $\rightarrow$ Uses \inlinecode{kv\_transfer\_params} to send block IDs and remote worker connection info.
+  \item \textbf{TRTLLM} $\rightarrow$ Uses \inlinecode{opaque\_state} containing serialized TRT-LLM internal metadata.
+\end{enumerate}
+
+\subsection{Runtime-Reconfigurable xPyD}
+
+Dynamo's disaggregation setup supports adding/removing workers at runtime using xPyD (x prefill workers, y decode workers).
+
+\begin{itemize}[leftmargin=1.8em, itemsep=4pt]
+  \item \textbf{Adding:} new worker registers with the discovery service etcd and publishes RuntimeConfig and kv config.
+  \item \textbf{Removing:} worker flushes on-flight requests and deregisters from etcd.
+\end{itemize}
+
+PrefillRouter automatically discovers a new worker and incorporates it into the routing decisions, and likewise stop reaching for a deregistered worker.
+
+\subsection{Performance Characteristics}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=6pt]
+  \item \textbf{Mixed prefill and decode iterations} $\rightarrow$ During chunked prefill, the backend launches two separate attention kernels for prefill and decode, and after the results of each, the combined batch goes through the rest of the transformer's layer densely. The size of a prefill chunk affects latency:
+  \begin{enumerate}[label=\alph*., leftmargin=1.8em, itemsep=2pt]
+    \item a larger chunk produces less + longer pauses during decode
+    \item a smaller chunk produces more + shorter pauses during decode
+  \end{enumerate}
+
+  \item \textbf{Prefill saturation and worker optimization} $\rightarrow$ prefill is compute intensive and as the prompts supply increase, it becomes more efficient because of gpu being less idle. Increasing it would cost growing kv cache and ttft increases.
+
+  \subsubsection{Worker-Specific Optimization}
+  \begin{enumerate}[label=\alph*., leftmargin=1.8em, itemsep=2pt]
+    \item prefill pool optimized for smaller batches for requests with a large token budget.
+    \item decode pool optimizes for concurrent pool and kv capacity.
+  \end{enumerate}
+  There's no one size fits all configuration for each pool, it depends upon the precision, kv capacity, gpu, backend, workload etc.
+
+  \item \textbf{Capacity effects of disaggregation} $\rightarrow$ at low concurrency, an aggregated setup is beneficial as it avoids transfer overhead and pool scaling/recovery overhead. At high load, disaggregation helps in deleting head-of-line blocking issue because prefill and decode happens separately.
+\end{enumerate}
+
+% ==============================================================================
+\section{KV-Aware Routing}
+
+\subsection{Why Naive Routing Fails?}
+
+\textbf{Round robin} $\longrightarrow$ sends request 1 $\rightarrow$ worker 1, request 2 $\rightarrow$ worker 2, request 3 $\rightarrow$ worker 3.
+
+This method fails because a worker that could have skipped 80\% prefill has to recompute the whole request even if the other worker has already computed it and could have processed that request faster.
+
+\textbf{Load balancing only:} fixes overloading problem but recomputation of cache is still an unfixed problem.
+
+\textbf{Naive cache-affinity} $\longrightarrow$ it sends the request to whichever worker has the most matching prefix cached but ignores load entirely.
+
+Two identical prompts can cost wildly different on two different workers. Identical model copies are created inside several GPUs, each GPU has its own worker. Suppose worker 1 has already stored prefix cache from the incoming request but the worker 2 has no prefix cache stored. In this case, choosing worker 2 is expensive and will cost us recomputation of the request that has been already computed and stored as cache in worker 1. The other factor is load balance, worker 1 can be equipped with request while the worker 2 one is free, in this case choosing worker 2 is cost effective.
+
+KV state is a snapshot map of which prefix blocks a given worker currently holds in GPU memory. It maintains a shadow copy of the entire prefix tree, so whenever a new request arrives, it can instantly determine how much prefix cache the request shares with the worker.
+
+KV event is a notification a worker emits whenever its cache changes. It is of two types:
+\begin{enumerate}[label=\alph*., leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{stored:} we hold KV for these tokens
+  \item \textbf{removed:} we evicted these blocks
+\end{enumerate}
+This is the update that takes place after every prefill when the blocks are written as cache changes constantly.
+
+\subsection{The Feedback Loop}
+
+Request arrives $\rightarrow$ Frontend $\rightarrow$ tokenizes the request $\rightarrow$ normalizes identical prompts to look identical to cache index $\rightarrow$ sent to router.
+
+KV cache index reports number of request's prefix already held by a particular worker. This acts like a reuse signal.
+
+Active load tracker prevents the router from piling onto any worker that is already busy.
+
+\subsection{Router}
+
+\begin{itemize}[leftmargin=1.8em, itemsep=4pt]
+  \item filters (drops ineligible workers i.e. unhealthy, no capacity, etc)
+  \item Score each worker based on cache reuse and projected decode load.
+  \item Selects the lowest-cost worker with the most cache reuse but also less loaded worker.
+\end{itemize}
+
+The selected worker writes the new KV state and may evict the old KV state to make room for the new ones as GPU is finite. All these are followed by KV events which updates the shadow map to reality again as KV cache is constantly being updated and needs to be updated with the shadow map.
+
+% ==============================================================================
+\section{Observability Architecture}
+
+Dynamo uses different transport models for metrics and OpenTelemetry signals. It also separates passive HTTP status endpoints from active worker checks.
+
+Metrics use a pull model: each process exposes Prometheus text format, and Prometheus scrapes the endpoint. Traces and logs use a push model: each participating process exports OTLP records to a collector, and \inlinecode{OTEL\_EXPORT\_ENABLED} intentionally controls both signals so their trace context stays aligned.
+
+The frontend creates the root \inlinecode{http-request} span, and Dynamo propagates the trace context over its internal transports so receiving components create child \inlinecode{handle\_payload} spans. If a caller supplies \inlinecode{x-request-id}, Dynamo propagates it with the trace context, which is why JSONL logging is required for reliable log-to-trace correlation.
+
+\inlinecode{/live} and \inlinecode{/health} endpoints are passive, reporting current state when queried. Active canary checks are disabled by default, and \inlinecode{DYN\_HEALTH\_CHECK\_ENABLED=true} enables this extra failure-detection path where required.
+
+% ==============================================================================
+\section*{Bibliography}
+\addcontentsline{toc}{section}{Bibliography}
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=4pt]
+  \item \url{https://docs.nvidia.com/dynamo}
+  \item \url{https://github.com/ai-dynamo/dynamo}
+\end{enumerate}
+
+\end{document}
