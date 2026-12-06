@@ -1,0 +1,87 @@
+# Sparse MoE Disaggregated Serving Benchmark — Core Spec
+
+Single-node distributed inference benchmark on **4× NVIDIA RTX 3090 (96 GB VRAM, SM 8.6)**, **128–256 GB Host DRAM**, and local NVMe. Scope is strictly **Sparse MoE disaggregated serving** (`thinkingmachines/Inkling-2-Mini`), isolating four mechanics: **P/D hybrid state handoff**, **prefix-aware routing**, **3-tier KV caching**, and **K8s/KEDA autoscaling**.
+
+---
+
+## 1. Model, Precision & Topologies
+
+* **Target Model:** `thinkingmachines/Inkling-2-Mini` (Sparse MoE + hybrid attention/SSM-Mamba states)
+* **Precision:** **INT4 (AWQ)** primary, **BF16** baseline (no FP8 on Ampere SM 8.6)
+* **Topologies:** `1P1D`, `2P2D`, `1P1D (EP=2)`, and elastic worker scaling up to the 4-GPU physical ceiling
+* **Runtime Stack:** Single base container image bundling CUDA, **SGLang** (execution + state extraction), **NVIDIA Dynamo** (router + prefix tracking), **NIXL/UCX**, and **Mooncake** client bindings
+
+---
+
+## 2. Core Architecture
+
+### P/D Hybrid State Handoff (NIXL Data Plane)
+
+Transfers both standard KV caches and SSM/Mamba linear recurrent states from Prefill to Decode pods without latency spikes or output corruption over secondary pod interfaces (`hostNetwork: false`):
+
+1. **UCX-CUDA (Primary):** Intra-node GPU-to-GPU shared-memory/PCIe transfer
+2. **Soft-RoCE (`rdma_rxe`):** Software RDMA to validate RDMA control plane, GID mapping, and UCX verbs paths
+3. **TCP/IP:** Fallback transport
+
+### Prefix-Aware Routing (NVIDIA Dynamo)
+
+* Unified ingress router handling request lifecycle, global prefix cache tracking, and deterministic routing to workers holding hot L1/L2/L3 KV state.
+
+### 3-Tier KV Cache Hierarchy
+
+1. **L1 VRAM:** Per-GPU active pool (`layer_first` layout)
+2. **L2 HiCache DRAM:** Host RAM pool with `write_back` eviction (offloads cold pages over PCIe only on L1 eviction) and GPU-assisted I/O kernels (`page_first_direct`)
+3. **L3 Mooncake Pool:** Shared contiguous host RAM pool for cross-worker prefix lookup and TP-rank consensus prefetching
+
+### K8s Networking & KEDA Autoscaling
+
+* **Pod Networking:** Multus CNI + MacVLAN + NV-IPAM (`hostNetwork: false`); all NIXL traffic pinned to secondary interfaces
+* **Autoscaling:** KEDA `ScaledObject` triggered by custom Prometheus `PodMonitor` active queue-depth metrics, capped at `maxReplicaCount` (4-GPU ceiling)
+* **Fast Scale-Out:** Read-only local NVMe checkpoint volume mounted across worker pods to eliminate weight re-downloads on scale-out
+
+---
+
+## 3. Workloads (AgentX Suite)
+
+| ID | Workload | Stress Profile |
+| --- | --- | --- |
+| **W1** | Tool & Subagent Graph | 16K–32K context, nested tool calls, subagent branches, dynamic response delays |
+| **W2** | 75% Shared Prefix Sweep | High-density prompt prefix reuse across multi-turn agent loops |
+| **W3** | Concurrency Burst Sweep | 1 → 32 concurrent streams saturating VRAM, PCIe bandwidth, and KEDA scaling |
+
+---
+
+## 4. Incremental Experiment Matrix (7 Runs × 3 Workloads = 21 Runs)
+
+Each workload (`W1`, `W2`, `W3`) executes the same 7-step additive ablation:
+
+| Run | Configuration Added | Optimization Isolated |
+| --- | --- | --- |
+| **Run_00** | Baseline (BF16, L1 VRAM only) | Unoptimized reference |
+| **Run_01** | + INT4 AWQ Quantization | VRAM footprint & throughput baseline |
+| **Run_02** | + L2 HiCache DRAM (`write_back`, `page_first_direct`) | PCIe tiering & cold-page offload |
+| **Run_03** | + L3 Mooncake Shared Pool | Cross-worker prefix sharing & prefetch |
+| **Run_04** | + NIXL P/D State Handoff (UCX-CUDA / Soft-RoCE) | Disaggregated KV + SSM/Mamba transfer |
+| **Run_05** | + Dynamo Prefix-Aware Routing | Cache-locality routing gain |
+| **Run_06** | + EP=2 & KEDA Queue-Depth Autoscaling | Full stack under expert parallelism & elastic bursts |
+
+---
+
+## 5. Telemetry & Reporting
+
+All 21 runs log to a single workbook (`SparseMoE_Benchmark_Report.xlsx` — `Summary` + `Runs` tabs stacked by W1/W2/W3):
+
+* **Latency:** TTFT (`P50`, `P90`, `P99` ms), ITL (`P90`, `P99` ms)
+* **Throughput:** Prefill tok/s/GPU, Decode tok/s/GPU, system RPS
+* **Cache Efficiency:** L1, L2, L3 hit rates (%) and Global Hit Rate (`SUM(L1:L3)`)
+* **NIXL Transport:** Handoff latency (ms), bandwidth (GB/s), active mode (`UCX-CUDA` / `Soft-RoCE` / `TCP`)
+* **Autoscaling:** Active replicas, queue depth, scale-out latency (s)
+
+---
+
+## 6. Acceptance Criteria
+
+1. **Zero-Corruption Handoff:** `Inkling-2-Mini` (INT4) completes multi-turn disaggregated P/D inference with zero generation corruption across UCX-CUDA and Soft-RoCE KV + SSM/Mamba state transfers.
+2. **Cache Hit Target:** HiCache L2 (`write_back`) + Mooncake L3 achieves **>80% global cache hit rate** on W2 with measurable TTFT reduction over Run_01.
+3. **K8s & KEDA Stability:** Worker P/D traffic stays strictly on Multus/MacVLAN secondary interfaces (`hostNetwork: false`), and KEDA scales up to the 4-GPU ceiling under W3 without scheduling deadlocks or checkpoint re-downloads.
+4. **Complete Data Capture:** All 21 experiment combinations (3 Workloads × 7 Runs) populated in `SparseMoE_Benchmark_Report.xlsx`.
