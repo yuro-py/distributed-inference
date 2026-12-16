@@ -1,12 +1,12 @@
 # Sparse MoE Disaggregated Serving Benchmark — Core Spec
 
-Single-node distributed inference benchmark on **4× NVIDIA RTX 3090 (96 GB VRAM, SM 8.6)**, **128–256 GB Host DRAM**, and local NVMe. Scope is strictly **Sparse MoE disaggregated serving** (`thinkingmachines/Inkling-2-Mini`), isolating four mechanics: **P/D hybrid state handoff**, **prefix-aware routing**, **3-tier KV caching**, and **K8s/KEDA autoscaling**.
+Single-node distributed inference benchmark on **4× NVIDIA RTX 3090 (96 GB VRAM, SM 8.6)**, **128–256 GB Host DRAM**, and local NVMe. Scope is strictly **Sparse MoE disaggregated serving** (`Bienenelfe-Mini`), isolating four mechanics: **P/D hybrid state handoff**, **prefix-aware routing**, **3-tier KV caching**, and **K8s/KEDA autoscaling**.
 
 ---
 
 ## 1. Model, Precision & Topologies
 
-* **Target Model:** `thinkingmachines/Inkling-2-Mini` (Sparse MoE + hybrid attention/SSM-Mamba states)
+* **Target Model:** `Bienenelfe-Mini`
 * **Precision:** **INT4 (AWQ)** primary, **BF16** baseline (no FP8 on Ampere SM 8.6)
 * **Topologies:** `1P1D`, `2P2D`, `1P1D (EP=2)`, and elastic worker scaling up to the 4-GPU physical ceiling
 * **Runtime Stack:** Single base container image bundling CUDA, **SGLang** (execution + state extraction), **NVIDIA Dynamo** (router + prefix tracking), **NIXL/UCX**, and **Mooncake** client bindings
@@ -17,7 +17,7 @@ Single-node distributed inference benchmark on **4× NVIDIA RTX 3090 (96 GB VRAM
 
 ### P/D Hybrid State Handoff (NIXL Data Plane)
 
-Transfers both standard KV caches and SSM/Mamba linear recurrent states from Prefill to Decode pods without latency spikes or output corruption over secondary pod interfaces (`hostNetwork: false`):
+Transfers intermediate states from Prefill to Decode pods without latency spikes or output corruption over secondary pod interfaces (`hostNetwork: false`):
 
 1. **UCX-CUDA (Primary):** Intra-node GPU-to-GPU shared-memory/PCIe transfer
 2. **Soft-RoCE (`rdma_rxe`):** Software RDMA to validate RDMA control plane, GID mapping, and UCX verbs paths
@@ -61,7 +61,7 @@ Each workload (`W1`, `W2`, `W3`) executes the same 7-step additive ablation:
 | **Run_01** | + INT4 AWQ Quantization | VRAM footprint & throughput baseline |
 | **Run_02** | + L2 HiCache DRAM (`write_back`, `page_first_direct`) | PCIe tiering & cold-page offload |
 | **Run_03** | + L3 Mooncake Shared Pool | Cross-worker prefix sharing & prefetch |
-| **Run_04** | + NIXL P/D State Handoff (UCX-CUDA / Soft-RoCE) | Disaggregated KV + SSM/Mamba transfer |
+| **Run_04** | + NIXL P/D State Handoff (UCX-CUDA / Soft-RoCE) | Disaggregated KV |
 | **Run_05** | + Dynamo Prefix-Aware Routing | Cache-locality routing gain |
 | **Run_06** | + EP=2 & KEDA Queue-Depth Autoscaling | Full stack under expert parallelism & elastic bursts |
 
@@ -81,7 +81,7 @@ All 21 runs log to a single workbook (`SparseMoE_Benchmark_Report.xlsx` — `Sum
 
 ## 6. Acceptance Criteria
 
-1. **Zero-Corruption Handoff:** `Inkling-2-Mini` (INT4) completes multi-turn disaggregated P/D inference with zero generation corruption across UCX-CUDA and Soft-RoCE KV + SSM/Mamba state transfers.
+1. **Zero-Corruption Handoff:** `Bienenelfe-Mini` (INT4) completes multi-turn disaggregated P/D inference with zero generation corruption across UCX-CUDA and Soft-RoCE KV state transfers.
 2. **Cache Hit Target:** HiCache L2 (`write_back`) + Mooncake L3 achieves **>80% global cache hit rate** on W2 with measurable TTFT reduction over Run_01.
 3. **K8s & KEDA Stability:** Worker P/D traffic stays strictly on Multus/MacVLAN secondary interfaces (`hostNetwork: false`), and KEDA scales up to the 4-GPU ceiling under W3 without scheduling deadlocks or checkpoint re-downloads.
 4. **Complete Data Capture:** All 21 experiment combinations (3 Workloads × 7 Runs) populated in `SparseMoE_Benchmark_Report.xlsx`.
