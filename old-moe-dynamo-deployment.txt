@@ -73,7 +73,7 @@ All 21 runs log to a single workbook (`SparseMoE_Benchmark_Report.xlsx` — `Sum
 
 * **Latency:** TTFT (`P50`, `P90`, `P99` ms), ITL (`P90`, `P99` ms)
 * **Throughput:** Prefill tok/s/GPU, Decode tok/s/GPU, system RPS
-* **Cache Efficiency:** L1, L2, L3 hit rates (%) and Global Hit Rate (`SUM(L1:L3)`)
+* **Cache Efficiency:** L1, L2, L3 hit rates (%) and Global Hit Rate (L1 Hits + L2 Hits + L3 Hits) / Total Cache Lookups × 100
 * **NIXL Transport:** Handoff latency (ms), bandwidth (GB/s), active mode (`UCX-CUDA` / `Soft-RoCE` / `TCP`)
 * **Autoscaling:** Active replicas, queue depth, scale-out latency (s)
 
@@ -85,3 +85,29 @@ All 21 runs log to a single workbook (`SparseMoE_Benchmark_Report.xlsx` — `Sum
 2. **Cache Hit Target:** HiCache L2 (`write_back`) + Mooncake L3 achieves **>80% global cache hit rate** on W2 with measurable TTFT reduction over Run_01.
 3. **K8s & KEDA Stability:** Worker P/D traffic stays strictly on Multus/MacVLAN secondary interfaces (`hostNetwork: false`), and KEDA scales up to the 4-GPU ceiling under W3 without scheduling deadlocks or checkpoint re-downloads.
 4. **Complete Data Capture:** All 21 experiment combinations (3 Workloads × 7 Runs) populated in `SparseMoE_Benchmark_Report.xlsx`.
+
+## 7. Directory structure
+deploy/
+│
+├── Dockerfile
+│
+├── base/
+│   ├── infrastructure.yaml
+│   └── monitoring.yaml
+│
+├── networking/
+│   └── network.yaml
+│
+├── experiments/
+│   ├── run-00.yaml
+│   ├── run-01.yaml
+│   ├── run-02.yaml
+│   ├── run-03.yaml
+│   ├── run-04.yaml
+│   ├── run-05.yaml
+│   └── run-06.yaml
+│
+└── scripts/
+    ├── deploy.sh
+    ├── run-experiment.sh
+    └── cleanup.sh
