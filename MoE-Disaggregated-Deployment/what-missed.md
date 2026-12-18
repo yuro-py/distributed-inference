@@ -90,6 +90,18 @@ The NIXL W1 configuration used NATS for the request plane, while Mooncake TCP us
 
 Mooncake TCP was measured for W1 only; it should not be represented as having W2 or W3 results.
 
+### NVIDIA Dynamo Sidecar Integration — Deferred
+
+The Dynamo sidecar integration was investigated but excluded from the final deployment due to a protocol compatibility mismatch.
+
+- Dynamo 1.7.1 documents its SGLang sidecar integration as experimental.
+- Its compatibility documentation identifies the legacy `sglang.runtime.v1` protocol for Dynamo 1.7.0–1.7.1.
+- The newer SGLang Rust server uses `sglang.api.v1`, introducing a breaking protocol change.
+
+Rather than force an incompatible integration or introduce an unvalidated compatibility workaround, the project used the standard Dynamo frontend and worker integration.
+
+**Status:** Investigated, not included in the validated benchmark architecture.
+
 ## 6. Final Status
 
 The project produced a working multi-GPU inference test environment and a validated benchmark matrix covering aggregate serving, hierarchical caching, NIXL prefill/decode disaggregation, prefix-aware routing, multi-GPU EP disaggregation and a Mooncake TCP alternative.
