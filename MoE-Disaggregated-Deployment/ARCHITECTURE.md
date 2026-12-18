@@ -1,5 +1,7 @@
 # Architecture & Deployment Reference
 
+![Banner](./banner.jpg)
+
 ## 1. System Overview
 
 The project implements a **single-host, multi-GPU disaggregated inference architecture** for `ibm-granite/granite-4.0-h-tiny`.
