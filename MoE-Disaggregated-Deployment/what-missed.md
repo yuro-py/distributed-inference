@@ -90,16 +90,7 @@ The NIXL W1 configuration used NATS for the request plane, while Mooncake TCP us
 
 Mooncake TCP was measured for W1 only; it should not be represented as having W2 or W3 results.
 
-## 6. Lessons
-
-1. A configured feature is not necessarily an exercised feature. Validate actual routing, KV events and runtime behavior.
-2. Validate generated workloads before benchmarking; dataset-generation errors can invalidate the experiment.
-3. Check individual inference responses, not just benchmark completion status.
-4. Separate workload characteristics from measured cache behavior.
-5. Keep comparisons controlled. Changes to request transport, worker topology or parallelism can introduce confounding variables.
-6. A functionally successful distributed deployment does not automatically imply a performance improvement.
-
-## 7. Final Status
+## 6. Final Status
 
 The project produced a working multi-GPU inference test environment and a validated benchmark matrix covering aggregate serving, hierarchical caching, NIXL prefill/decode disaggregation, prefix-aware routing, multi-GPU EP disaggregation and a Mooncake TCP alternative.
 
