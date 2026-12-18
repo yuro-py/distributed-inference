@@ -1,0 +1,124 @@
+# Sparse MoE Disaggregated Serving Benchmark — Revised Core Spec
+
+Single-instance distributed inference benchmark on **4× NVIDIA RTX 3090 (96 GB VRAM, SM 8.6)**, **629 GB Host RAM**, and local NVMe. Scope is strictly **Sparse MoE disaggregated serving** (`Granite-4.0-H-Tiny`), evaluating five core mechanics: **multi-GPU worker orchestration, 2-tier KV caching, P/D KV-state handoff, prefix-aware routing, and KV-transfer backend comparison**.
+
+---
+
+## 1. Model, Precision & Topologies
+
+* **Target Model:** `ibm-granite/granite-4.0-h-tiny`
+* **Precision:** **BF16 only** (no FP8 or INT4/AWQ in the validated experiment scope).
+* **Topologies:**
+  * Four independent workers, one TP=1 worker per GPU.
+  * `1P1D` disaggregated serving.
+  * `2P2D` disaggregated serving, with TP=2 and EP=2 per worker.
+* **Runtime Stack:** Single-instance environment running **SGLang** (inference execution and KV-cache management), **NVIDIA Dynamo** (frontend, worker discovery, routing and prefix awareness), **NCCL** (multi-GPU collectives), **NIXL** and **Mooncake** (KV transfer), local TCP, etcd and NATS.
+
+---
+
+## 2. Core Architecture
+
+### P/D KV-State Handoff
+
+Transfers intermediate KV states between independent Prefill and Decode workers.
+
+1. **NIXL:** Primary KV-transfer backend for the disaggregated serving experiments.
+2. **Mooncake TCP:** Alternative KV-transfer backend using Mooncake's TCP transport (`mooncake_tcp`, `MC_FORCE_TCP=1`).
+3. **NCCL:** Multi-GPU collective communication using the available host-staged path.
+
+The NIXL and Mooncake TCP comparison uses the same W1 workload and `2P2D` topology, with AIPerf concurrency 4.
+
+### Prefix-Aware Routing (NVIDIA Dynamo)
+
+* Unified ingress frontend handling request routing, worker discovery, and prefix-aware worker selection.
+* Dynamo uses KV-event publishing from SGLang workers to track reusable prefix-cache information.
+* Workers publish KV events over ZMQ, enabling cache-aware routing instead of relying solely on FIFO selection.
+
+### 2-Tier KV Cache Hierarchy
+
+1. **L1 VRAM:** Per-GPU active KV cache managed by SGLang.
+2. **L2 HiCache DRAM:** Host RAM cache tier using HiCache `write_back` eviction and host-memory staging for cold-page offload and reload.
+
+**L3 Shared Host-Memory Pool is excluded.** The investigated SGLang shared-memory HiCache implementation does not provide functional KV storage and retrieval for the intended cross-worker L3 design.
+
+### Worker Orchestration
+
+* **Process Management:** Independent local SGLang worker processes with explicit GPU assignment and lifecycle management.
+* **Request Routing:** Dynamo frontend with etcd-based worker discovery and configurable routing.
+* **Communication:** Local TCP, NIXL KV transfer, Mooncake TCP, and NCCL host-staged collectives where applicable.
+* **Infrastructure:** Local etcd and NATS services; no Kubernetes, KEDA, or multi-node deployment.
+* **Storage:** Local NVMe for model weights, caches, and experiment artifacts.
+* **Monitoring:** AIPerf request-level performance results and available application/server metrics. GPU telemetry and GPU profiling are excluded.
+
+---
+
+## 3. Workloads (Custom DAG Suite)
+
+| ID | Workload | Stress Profile |
+| --- | --- | --- |
+| **W1** | Tool & Subagent Graph | 16 sessions, 52 requests, nested subagent branches, join operations, and deterministic response delays. Long-context agent-style execution. |
+| **W2** | Shared-Prefix Workload | 64 sessions with a common tokenized prefix of approximately 3.2K tokens; evaluates prefix reuse and cache-aware routing. |
+| **W3** | Concurrency Burst Sweep | 128 independent sessions, tested at concurrency 1, 2, 4, 8, 16, and 32; evaluates throughput and latency under increasing load. |
+
+All workloads are generated locally as DAG JSONL datasets. They use synthetic request graphs and do not require real external tool execution.
+
+---
+
+## 4. Incremental Experiment Matrix (5 Core Runs + 1 Backend Comparison)
+
+Each core configuration is evaluated against W1, W2, and W3 where applicable.
+
+| Run | Configuration Added | Optimization Isolated |
+| --- | --- | --- |
+| **Run_00** | BF16 baseline with four independent TP=1 workers, L1 VRAM only | Baseline multi-worker inference performance |
+| **Run_02** | + L2 HiCache DRAM (`write_back`) | Host-memory KV caching and cache reuse |
+| **Run_04** | + P/D KV-state handoff using NIXL (`1P1D`) | Disaggregated prefill/decode execution |
+| **Run_05** | + Dynamo prefix-aware routing | Cache-locality-aware request routing |
+| **Run_06** | + `2P2D`, TP=2, EP=2, NIXL, NCCL host-staged communication | Expert-parallel execution and multi-GPU disaggregated serving |
+
+### Additional KV-Transfer Backend Comparison
+
+A separate W1-only comparison evaluates:
+
+| Configuration | KV-Transfer Backend | Topology |
+| --- | --- | --- |
+| **NIXL baseline (Run_06)** | NIXL | 2P2D, TP=2, EP=2 |
+| **Mooncake TCP** | Mooncake TCP (`mooncake_tcp`) | 2P2D, TP=2, EP=2 |
+
+* **Workload:** W1
+* **AIPerf concurrency:** 4
+* **Comparison metrics:** TTFT, ITL, request latency, request throughput, input/output token throughput, and request errors.
+* **Experimental caveat:** The historical NIXL baseline used the NATS request plane, whereas the Mooncake TCP run used the TCP request plane. The results are indicative, not a perfectly controlled transfer-backend-only comparison.
+
+**Excluded experiments:**
+* Run_01 — INT4/AWQ quantization was removed; the active benchmark uses BF16.
+* Run_03 — L3 shared host-memory KV caching was ruled out after implementation-level validation.
+
+---
+
+## 5. Performance Metrics & Reporting
+
+All benchmark results are captured using **NVIDIA AIPerf**, with GPU telemetry disabled (`--no-gpu-telemetry`). Structured exports are preserved as experiment artifacts.
+
+* **Latency:** TTFT (`P50`, `P90`, `P99` ms), ITL (`P50`, `P90`, `P99` ms), request latency (`P50`, `P90`, `P99` ms), and average latency.
+* **Throughput:** Request throughput (requests/s), input token throughput (tokens/s), output token throughput (tokens/s), and effective prefill/decode throughput.
+* **Cache Efficiency:** Prompt cache-read tokens, cache-read percentage, and total prompt tokens.
+* **Reliability:** Completed requests, request errors, cancellations, worker errors, and successful workload execution.
+* **Workload Execution:** Session count, request count, completion-token count, output sequence length, and benchmark duration.
+* **Transfer Backend Comparison:** NIXL versus Mooncake TCP using the same W1 workload, with latency, throughput, and error-rate results.
+
+AIPerf exports include JSON, CSV, JSONL, console reports, and server-metrics exports where available. Results are organized by experiment and workload under `scores/`.
+
+GPU telemetry, Nsight profiling, GPU utilization, SM occupancy, and GPU memory-bandwidth profiling are outside the scope of this benchmark.
+
+---
+
+## 6. Acceptance Criteria
+
+1. **Reliable P/D Handoff:** NIXL-based disaggregated inference completes the tested workloads without request corruption or worker errors.
+2. **Functional L2 Caching:** HiCache DRAM `write_back` operates as the second cache tier, with cache reuse evaluated through AIPerf prompt cache-read metrics.
+3. **Prefix-Aware Routing:** Dynamo receives SGLang KV events and performs cache-aware worker selection rather than relying solely on FIFO routing.
+4. **Distributed Execution:** `2P2D`, TP=2, EP=2 execution completes correctly using the available NCCL host-staged communication path.
+5. **Backend Comparison:** NIXL and Mooncake TCP are evaluated on W1 with AIPerf, with throughput, latency, and reliability differences documented alongside the request-plane caveat.
+6. **Worker Stability:** Local worker processes support the tested configurations without request loss, scheduling deadlocks, or repeated model-weight downloads.
+7. **Complete Data Capture:** Structured AIPerf results are preserved for the completed core experiments and the additional Mooncake TCP W1 comparison. Unsupported metrics and experiments remain explicitly excluded rather than being reported as measured results.
