@@ -1,6 +1,6 @@
 # Architecture & Deployment Reference
 
-![Banner](./banner.jpg)
+![Banner](./Banner.png)
 
 ## 1. System Overview
 
