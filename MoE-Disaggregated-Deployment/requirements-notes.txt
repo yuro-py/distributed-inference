@@ -1,0 +1,8 @@
+Model: ibm-granite/granite-4.0-h-tiny
+Dynamo: 1.7.1
+SGLang: 0.5.23
+CUDA target: 13.0
+NIXL target: 1.5.2
+Python: 3.12
+AIPerf: 0.15.0
+Sidecar: pending compatible stable Dynamo release

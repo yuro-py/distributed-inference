@@ -1,0 +1,761 @@
+# AIPerf Server Metrics Export (CSV)
+# aiperf_version: 0.15.0
+# schema_version: 1.0
+# benchmark_id: e50b3a59d8e4
+# Note: Same benchmark_id and version appear in JSON and Parquet exports
+#
+Endpoint,Type,Metric,Unit,avg,min,max,std,p1,p5,p10,p25,p50,p75,p90,p95,p99,dp_rank,model,reason,router_worker_id,state,target_component,target_endpoint,target_namespace,worker_id,worker_type,phase,stage,worker,Description
+localhost:8000,gauge,dynamo_frontend_disconnected_clients,,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,,Number of disconnected clients
+localhost:8000,gauge,dynamo_frontend_metrics_start_time_seconds,seconds,1797580042.1684,1797580042.1684,1797580042.1684,0.0000,1797580042.1684,1797580042.1684,1797580042.1684,1797580042.1684,1797580042.1684,1797580042.1684,1797580042.1684,1797580042.1684,1797580042.1684,,,,,,,,,,,,,,"Time when frontend metrics were first initialized in this process, in Unix seconds"
+localhost:8000,gauge,dynamo_request_plane_inflight_requests,requests,22.1714,0.0000,32.0000,14.0764,0.0000,0.0000,0.0000,3.0000,32.0000,32.0000,32.0000,32.0000,32.0000,,,,,,,,,,,,,,Currently in-flight requests at AddressedPushRouter
+localhost:8000,gauge,dynamo_tokio_alive_tasks,,150.8286,29.0000,189.0000,56.7955,39.8800,61.0000,61.0000,81.0000,189.0000,189.0000,189.0000,189.0000,189.0000,,,,,,,,,,,,,,Number of alive tasks in the runtime
+localhost:8000,gauge,dynamo_tokio_blocking_idle_threads,,27.2000,0.0000,28.0000,4.7329,9.5200,28.0000,28.0000,28.0000,28.0000,28.0000,28.0000,28.0000,28.0000,,,,,,,,,,,,,,Number of idle blocking threads
+localhost:8000,gauge,dynamo_tokio_blocking_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,,Number of tasks in the blocking thread pool queue
+localhost:8000,gauge,dynamo_tokio_blocking_threads,,27.2000,0.0000,28.0000,4.7329,9.5200,28.0000,28.0000,28.0000,28.0000,28.0000,28.0000,28.0000,28.0000,,,,,,,,,,,,,,Number of blocking threads
+localhost:8000,gauge,dynamo_tokio_global_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,,Number of tasks in the runtime global queue
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,451.9143,177.0000,460.0000,47.8357,273.2200,460.0000,460.0000,460.0000,460.0000,460.0000,460.0000,460.0000,460.0000,,,,,,,,,,,,,0,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,1,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,10,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,332.3143,332.0000,343.0000,1.8593,332.0000,332.0000,332.0000,332.0000,332.0000,332.0000,332.0000,332.0000,339.2600,,,,,,,,,,,,,100,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,387.4857,166.0000,394.0000,38.5390,243.5200,394.0000,394.0000,394.0000,394.0000,394.0000,394.0000,394.0000,394.0000,,,,,,,,,,,,,101,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,114.5143,80.0000,161.0000,15.6438,88.8400,106.0000,106.0000,111.0000,111.0000,111.0000,119.0000,161.0000,161.0000,,,,,,,,,,,,,102,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,421.3429,331.0000,424.0000,15.7199,362.6200,424.0000,424.0000,424.0000,424.0000,424.0000,424.0000,424.0000,424.0000,,,,,,,,,,,,,103,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,227.2286,99.0000,231.0000,22.3121,143.8800,231.0000,231.0000,231.0000,231.0000,231.0000,231.0000,231.0000,231.0000,,,,,,,,,,,,,104,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,29.0000,29.0000,29.0000,0.0000,29.0000,29.0000,29.0000,29.0000,29.0000,29.0000,29.0000,29.0000,29.0000,,,,,,,,,,,,,105,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,175.9429,174.0000,176.0000,0.3381,174.6800,176.0000,176.0000,176.0000,176.0000,176.0000,176.0000,176.0000,176.0000,,,,,,,,,,,,,106,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,11,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,12,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,13,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,14,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,15,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,16,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,17,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,18,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,19,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,2,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,20,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,21,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,22,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,23,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,24,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,25,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,26,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,27,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,28,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,29,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,3,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,30,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,31,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,32,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,33,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,34,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,35,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,36,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,37,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,38,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,39,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,4,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,40,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,41,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,42,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,43,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,44,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,45,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,46,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,47,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,48,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,49,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,5,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,50,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,51,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,52,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,53,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,54,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,55,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,56,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,57,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,58,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,59,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,6,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,60,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,61,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,62,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,63,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,64,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,65,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,66,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,67,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,68,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,69,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,7,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,70,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,71,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,72,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,73,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,74,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,75,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,76,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,77,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,78,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,79,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,8,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,142.0571,3.0000,263.0000,50.9093,40.0600,112.0000,112.0000,115.0000,128.0000,144.0000,210.0000,263.0000,263.0000,,,,,,,,,,,,,80,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,382.3143,155.0000,389.0000,39.5532,234.5600,389.0000,389.0000,389.0000,389.0000,389.0000,389.0000,389.0000,389.0000,,,,,,,,,,,,,81,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,305.7143,160.0000,310.0000,25.3546,211.0000,310.0000,310.0000,310.0000,310.0000,310.0000,310.0000,310.0000,310.0000,,,,,,,,,,,,,82,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,419.2857,327.0000,422.0000,16.0579,359.3000,422.0000,422.0000,422.0000,422.0000,422.0000,422.0000,422.0000,422.0000,,,,,,,,,,,,,83,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,236.2000,141.0000,239.0000,16.5650,174.3200,239.0000,239.0000,239.0000,239.0000,239.0000,239.0000,239.0000,239.0000,,,,,,,,,,,,,84,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,128.7143,89.0000,225.0000,35.9187,89.0000,89.0000,99.0000,111.5000,122.0000,127.0000,178.6000,225.0000,225.0000,,,,,,,,,,,,,85,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,253.0000,253.0000,253.0000,0.0000,253.0000,253.0000,253.0000,253.0000,253.0000,253.0000,253.0000,253.0000,253.0000,,,,,,,,,,,,,86,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,506.3143,313.0000,512.0000,33.6371,380.6600,512.0000,512.0000,512.0000,512.0000,512.0000,512.0000,512.0000,512.0000,,,,,,,,,,,,,87,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,138.6571,5.0000,221.0000,34.8711,44.7800,122.0000,122.8000,124.0000,141.0000,141.0000,151.0000,221.0000,221.0000,,,,,,,,,,,,,88,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,167.4000,45.0000,171.0000,21.2979,87.8400,171.0000,171.0000,171.0000,171.0000,171.0000,171.0000,171.0000,171.0000,,,,,,,,,,,,,89,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,3.0000,3.0000,3.0000,0.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,3.0000,,,,,,,,,,,,,9,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,438.3714,145.0000,447.0000,51.0473,247.6800,447.0000,447.0000,447.0000,447.0000,447.0000,447.0000,447.0000,447.0000,,,,,,,,,,,,,90,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,196.9714,19.0000,403.0000,146.2515,19.0000,19.0000,27.0000,99.5000,133.0000,403.0000,403.0000,403.0000,403.0000,,,,,,,,,,,,,91,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,202.3143,201.0000,247.0000,7.7754,201.0000,201.0000,201.0000,201.0000,201.0000,201.0000,201.0000,201.0000,231.3600,,,,,,,,,,,,,92,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,128.4286,100.0000,275.0000,32.6328,100.0000,100.0000,100.0000,102.0000,125.0000,143.0000,152.2000,157.0000,234.8800,,,,,,,,,,,,,93,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,48.5143,32.0000,49.0000,2.8735,37.7800,49.0000,49.0000,49.0000,49.0000,49.0000,49.0000,49.0000,49.0000,,,,,,,,,,,,,94,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,134.1143,37.0000,198.0000,38.1520,58.7600,101.0000,103.0000,106.0000,125.0000,162.0000,193.0000,198.0000,198.0000,,,,,,,,,,,,,95,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,140.4286,76.0000,254.0000,55.3599,76.0000,76.0000,88.4000,107.0000,117.0000,162.5000,242.0000,254.0000,254.0000,,,,,,,,,,,,,96,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,308.0286,275.0000,309.0000,5.7470,286.5600,309.0000,309.0000,309.0000,309.0000,309.0000,309.0000,309.0000,309.0000,,,,,,,,,,,,,97,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,117.6000,117.0000,138.0000,3.5496,117.0000,117.0000,117.0000,117.0000,117.0000,117.0000,117.0000,117.0000,130.8600,,,,,,,,,,,,,98,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_busy_ratio,ratio,138.0857,113.0000,313.0000,31.2498,113.0000,113.0000,133.0000,133.0000,133.0000,133.0000,143.0000,143.0000,255.2000,,,,,,,,,,,,,99,Worker busy ratio (0-1) as integer mill ratio; >950 = saturated
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,0,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,1,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,10,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,100,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,101,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,102,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,103,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,104,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,105,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,106,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,11,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,12,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,13,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,14,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,15,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,16,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,17,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,18,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,19,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,2,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,20,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,21,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,22,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,23,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,24,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,25,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,26,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,27,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,28,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,29,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,3,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,30,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,31,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,32,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,33,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,34,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,35,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,36,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,37,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,38,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,39,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,4,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,40,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,41,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,42,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,43,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,44,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,45,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,46,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,47,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,48,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,49,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,5,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,50,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,51,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,52,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,53,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,54,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,55,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,56,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,57,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,58,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,59,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,6,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,60,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,61,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,62,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,63,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,64,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,65,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,66,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,67,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,68,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,69,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,7,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,70,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,71,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,72,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,73,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,74,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,75,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,76,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,77,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,78,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,79,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,8,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,80,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,81,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,82,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,83,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,84,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,85,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,86,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,87,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,88,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,89,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,9,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,90,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,91,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,92,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,93,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,94,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,95,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,96,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,97,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,98,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_local_queue_depth,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,,99,Number of tasks in worker local queue
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,452048.5429,177313.0000,460129.0000,47804.6291,273470.4400,460129.0000,460129.0000,460129.0000,460129.0000,460129.0000,460129.0000,460129.0000,460129.0000,,,,,,,,,,,,,0,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,1,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,10,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,332594.2286,332281.0000,343244.0000,1853.0852,332281.0000,332281.0000,332281.0000,332281.0000,332281.0000,332281.0000,332281.0000,332281.0000,339516.5800,,,,,,,,,,,,,100,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,388419.9714,166093.0000,394959.0000,38685.4147,243907.4400,394959.0000,394959.0000,394959.0000,394959.0000,394959.0000,394959.0000,394959.0000,394959.0000,,,,,,,,,,,,,101,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,115156.1714,80926.0000,161241.0000,15524.2042,89531.7400,106237.0000,106237.0000,111765.0000,111765.0000,111765.0000,119503.0000,161241.0000,161241.0000,,,,,,,,,,,,,102,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,421822.8571,331174.0000,424489.0000,15773.1139,362901.1000,424489.0000,424489.0000,424489.0000,424489.0000,424489.0000,424489.0000,424489.0000,424489.0000,,,,,,,,,,,,,103,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,228059.5429,99694.0000,231835.0000,22335.9057,144621.9400,231835.0000,231835.0000,231835.0000,231835.0000,231835.0000,231835.0000,231835.0000,231835.0000,,,,,,,,,,,,,104,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,29789.0000,29789.0000,29789.0000,0.0000,29789.0000,29789.0000,29789.0000,29789.0000,29789.0000,29789.0000,29789.0000,29789.0000,29789.0000,,,,,,,,,,,,,105,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,176191.4286,174846.0000,176231.0000,234.1077,175316.9000,176231.0000,176231.0000,176231.0000,176231.0000,176231.0000,176231.0000,176231.0000,176231.0000,,,,,,,,,,,,,106,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,11,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,12,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,13,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,14,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,15,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,16,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,17,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,18,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,19,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,2,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,20,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,21,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,22,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,23,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,24,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,25,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,26,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,27,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,28,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,29,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,3,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,30,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,31,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,32,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,33,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,34,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,35,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,36,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,37,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,38,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,39,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,4,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,40,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,41,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,42,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,43,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,44,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,45,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,46,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,47,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,48,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,49,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,5,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,50,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,51,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,52,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,53,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,54,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,55,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,56,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,57,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,58,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,59,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,6,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,60,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,61,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,62,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,63,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,64,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,65,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,66,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,67,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,68,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,69,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,7,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,70,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,71,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,72,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,73,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,74,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,75,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,76,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,77,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,78,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,79,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,8,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,142627.6857,3278.0000,263711.0000,51071.2997,40401.2400,112464.0000,112464.0000,115150.0000,128538.0000,144958.0000,210903.0000,263711.0000,263711.0000,,,,,,,,,,,,,80,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,382365.7429,155951.0000,389025.0000,39396.6966,235196.1600,389025.0000,389025.0000,389025.0000,389025.0000,389025.0000,389025.0000,389025.0000,389025.0000,,,,,,,,,,,,,81,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,306314.2571,160905.0000,310591.0000,25301.5520,211798.2400,310591.0000,310591.0000,310591.0000,310591.0000,310591.0000,310591.0000,310591.0000,310591.0000,,,,,,,,,,,,,82,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,419783.2000,327344.0000,422502.0000,16084.6377,359697.7200,422502.0000,422502.0000,422502.0000,422502.0000,422502.0000,422502.0000,422502.0000,422502.0000,,,,,,,,,,,,,83,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,236967.7429,141011.0000,239790.0000,16696.6984,174595.8600,239790.0000,239790.0000,239790.0000,239790.0000,239790.0000,239790.0000,239790.0000,239790.0000,,,,,,,,,,,,,84,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,129089.0000,89147.0000,225975.0000,36149.8989,89147.0000,89147.0000,99081.0000,111739.5000,122393.0000,127212.0000,179263.2000,225975.0000,225975.0000,,,,,,,,,,,,,85,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,253624.0000,253624.0000,253624.0000,0.0000,253624.0000,253624.0000,253624.0000,253624.0000,253624.0000,253624.0000,253624.0000,253624.0000,253624.0000,,,,,,,,,,,,,86,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,506403.0857,313354.0000,512081.0000,33590.9939,380921.1800,512081.0000,512081.0000,512081.0000,512081.0000,512081.0000,512081.0000,512081.0000,512081.0000,,,,,,,,,,,,,87,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,139309.4857,5609.0000,221242.0000,34851.9101,45481.4800,122881.0000,123404.6000,124190.0000,141995.0000,141995.0000,151950.0000,221242.0000,221242.0000,,,,,,,,,,,,,88,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,167613.1429,45082.0000,171217.0000,21320.7064,87967.9000,171217.0000,171217.0000,171217.0000,171217.0000,171217.0000,171217.0000,171217.0000,171217.0000,,,,,,,,,,,,,89,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,3278.0000,3278.0000,3278.0000,0.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,3278.0000,,,,,,,,,,,,,9,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,438473.2000,145570.0000,447088.0000,50965.8441,248086.1200,447088.0000,447088.0000,447088.0000,447088.0000,447088.0000,447088.0000,447088.0000,447088.0000,,,,,,,,,,,,,90,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,197614.4286,19839.0000,403842.0000,146343.0898,19839.0000,19839.0000,27389.0000,100243.5000,133923.0000,403842.0000,403842.0000,403842.0000,403842.0000,,,,,,,,,,,,,91,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,203086.5714,201793.0000,247068.0000,7652.8718,201793.0000,201793.0000,201793.0000,201793.0000,201793.0000,201793.0000,201793.0000,201793.0000,231674.5000,,,,,,,,,,,,,92,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,128834.6571,100039.0000,275400.0000,32717.1885,100039.0000,100039.0000,100039.0000,102308.0000,125159.0000,143235.0000,152688.6000,157525.0000,235322.5000,,,,,,,,,,,,,93,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,49006.9143,32820.0000,49483.0000,2816.5611,38485.4200,49483.0000,49483.0000,49483.0000,49483.0000,49483.0000,49483.0000,49483.0000,49483.0000,,,,,,,,,,,,,94,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,134654.0000,37135.0000,198806.0000,38297.7136,58942.6000,101275.0000,103203.4000,106096.0000,125702.0000,162779.0000,193348.0000,198806.0000,198806.0000,,,,,,,,,,,,,95,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,141050.4286,76932.0000,254427.0000,55199.4282,76932.0000,76932.0000,89358.8000,107999.0000,117617.0000,162855.5000,242466.0000,254427.0000,254427.0000,,,,,,,,,,,,,96,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,308393.9714,275515.0000,309361.0000,5721.0182,287022.6400,309361.0000,309361.0000,309361.0000,309361.0000,309361.0000,309361.0000,309361.0000,309361.0000,,,,,,,,,,,,,97,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,117861.3429,117250.0000,138647.0000,3616.7531,117250.0000,117250.0000,117250.0000,117250.0000,117250.0000,117250.0000,117250.0000,117250.0000,131372.0200,,,,,,,,,,,,,98,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_tokio_worker_mean_poll_time_ns,nanoseconds,138483.0000,113073.0000,313893.0000,31352.3104,113073.0000,113073.0000,133402.0000,133402.0000,133402.0000,133402.0000,143256.0000,143256.0000,255876.4200,,,,,,,,,,,,,99,Worker mean task poll time (nanoseconds)
+localhost:8000,gauge,dynamo_frontend_stage_requests,requests,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,,preprocess,,Number of requests currently in the given pipeline stage
+localhost:8000,gauge,dynamo_frontend_stage_requests,requests,12.6286,0.0000,32.0000,10.1491,0.0000,0.0000,0.0000,0.0000,13.0000,19.5000,27.0000,27.3000,30.6400,,,,,,,,,,,aggregated,dispatch,,Number of requests currently in the given pipeline stage
+localhost:8000,gauge,dynamo_frontend_stage_requests,requests,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,,,,,,,aggregated,route,,Number of requests currently in the given pipeline stage
+localhost:8000,gauge,dynamo_frontend_active_requests,requests,22.2000,0.0000,32.0000,14.0959,0.0000,0.0000,0.0000,3.0000,32.0000,32.0000,32.0000,32.0000,32.0000,,ibm-granite/granite-4.0-h-tiny,,,,,,,,,,,,"Number of requests currently being handled by the frontend, from HTTP handler entry to response completion"
+localhost:8000,gauge,dynamo_frontend_awaiting_first_token_requests,requests,12.6286,0.0000,32.0000,10.1491,0.0000,0.0000,0.0000,0.0000,13.0000,19.5000,27.0000,27.3000,30.6400,,ibm-granite/granite-4.0-h-tiny,,,,,,,,,,,,Admitted requests awaiting their first output token; endpoints that do not emit tokens remain here until completion
+localhost:8000,gauge,dynamo_frontend_awaiting_first_token_requests,requests,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,unknown_model,,,,,,,,,,,,Admitted requests awaiting their first output token; endpoints that do not emit tokens remain here until completion
+localhost:8000,gauge,dynamo_frontend_inflight_requests,requests,22.2000,0.0000,32.0000,14.0959,0.0000,0.0000,0.0000,3.0000,32.0000,32.0000,32.0000,32.0000,32.0000,,ibm-granite/granite-4.0-h-tiny,,,,,,,,,,,,Number of inflight requests
+localhost:8000,gauge,dynamo_frontend_model_context_length,tokens,131072.0000,131072.0000,131072.0000,0.0000,131072.0000,131072.0000,131072.0000,131072.0000,131072.0000,131072.0000,131072.0000,131072.0000,131072.0000,,ibm-granite/granite-4.0-h-tiny,,,,,,,,,,,,Maximum context length in tokens for a worker serving the model
+localhost:8000,gauge,dynamo_frontend_model_kv_cache_block_size,tokens,1.0000,1.0000,1.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,,ibm-granite/granite-4.0-h-tiny,,,,,,,,,,,,KV cache block size in tokens for a worker serving the model
+localhost:8000,gauge,dynamo_frontend_model_max_num_batched_tokens,tokens,16384.0000,16384.0000,16384.0000,0.0000,16384.0000,16384.0000,16384.0000,16384.0000,16384.0000,16384.0000,16384.0000,16384.0000,16384.0000,,ibm-granite/granite-4.0-h-tiny,,,,,,,,,,,,Maximum number of batched tokens for a worker serving the model
+localhost:8000,gauge,dynamo_frontend_model_migration_limit,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,ibm-granite/granite-4.0-h-tiny,,,,,,,,,,,,Maximum number of request migrations allowed for the model
+localhost:8000,gauge,dynamo_frontend_model_ready,,1.0000,1.0000,1.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,,ibm-granite/granite-4.0-h-tiny,,,,,,,,,,,,"Whether the frontend can route at least one inference request for the model (1 = ready, 0 = not ready)"
+localhost:8000,gauge,dynamo_frontend_model_total_kv_blocks,blocks,230263.0000,230263.0000,230263.0000,0.0000,230263.0000,230263.0000,230263.0000,230263.0000,230263.0000,230263.0000,230263.0000,230263.0000,230263.0000,,ibm-granite/granite-4.0-h-tiny,,,,,,,,,,,,Total KV cache blocks available for a worker serving the model
+localhost:8000,gauge,dynamo_frontend_queued_requests,requests,12.6286,0.0000,32.0000,10.1491,0.0000,0.0000,0.0000,0.0000,13.0000,19.5000,27.0000,27.3000,30.6400,,ibm-granite/granite-4.0-h-tiny,,,,,,,,,,,,Number of requests in HTTP processing queue
+localhost:8000,gauge,dynamo_frontend_inflight_input_tokens,tokens,26242.1714,0.0000,66496.0000,21089.9128,0.0000,0.0000,0.0000,0.0000,27014.0000,40521.0000,56106.0000,56729.4000,63669.9200,,ibm-granite/granite-4.0-h-tiny,,,awaiting_first_token,,,,,,,,,Known prompt tokens in inflight requests by state; non-token endpoints remain awaiting_first_token until completion
+localhost:8000,gauge,dynamo_frontend_inflight_input_tokens,tokens,19889.4286,0.0000,39482.0000,16309.9892,0.0000,0.0000,0.0000,0.0000,16624.0000,37404.0000,39482.0000,39482.0000,39482.0000,,ibm-granite/granite-4.0-h-tiny,,,generating,,,,,,,,,Known prompt tokens in inflight requests by state; non-token endpoints remain awaiting_first_token until completion
+localhost:8000,gauge,dynamo_frontend_inflight_input_tokens,tokens,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,unknown_model,,,awaiting_first_token,,,,,,,,,Known prompt tokens in inflight requests by state; non-token endpoints remain awaiting_first_token until completion
+localhost:8000,gauge,dynamo_frontend_inflight_input_tokens,tokens,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,unknown_model,,,generating,,,,,,,,,Known prompt tokens in inflight requests by state; non-token endpoints remain awaiting_first_token until completion
+localhost:8000,gauge,dynamo_frontend_router_workers,,4.0000,4.0000,4.0000,0.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000,,ibm-granite/granite-4.0-h-tiny,,,available,backend,generate,dynamo,,decode,,,,Number of discovered workers by current router state (not DP ranks)
+localhost:8000,gauge,dynamo_frontend_router_workers,,4.0000,4.0000,4.0000,0.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000,4.0000,,ibm-granite/granite-4.0-h-tiny,,,discovered,backend,generate,dynamo,,decode,,,,Number of discovered workers by current router state (not DP ranks)
+localhost:8000,gauge,dynamo_frontend_router_workers,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,ibm-granite/granite-4.0-h-tiny,,,excluded,backend,generate,dynamo,,decode,,,,Number of discovered workers by current router state (not DP ranks)
+localhost:8000,gauge,dynamo_frontend_router_workers,,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,ibm-granite/granite-4.0-h-tiny,,,pending,backend,generate,dynamo,,decode,,,,Number of discovered workers by current router state (not DP ranks)
+localhost:8000,gauge,dynamo_frontend_router_worker_state,,1.0000,1.0000,1.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,,ibm-granite/granite-4.0-h-tiny,none,7668682971018341903,available,backend,generate,dynamo,,decode,,,,Current router state of a discovered worker (1 = current state)
+localhost:8000,gauge,dynamo_frontend_router_worker_state,,1.0000,1.0000,1.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,,ibm-granite/granite-4.0-h-tiny,none,7668682971018341905,available,backend,generate,dynamo,,decode,,,,Current router state of a discovered worker (1 = current state)
+localhost:8000,gauge,dynamo_frontend_router_worker_state,,1.0000,1.0000,1.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,,ibm-granite/granite-4.0-h-tiny,none,7668682971018341907,available,backend,generate,dynamo,,decode,,,,Current router state of a discovered worker (1 = current state)
+localhost:8000,gauge,dynamo_frontend_router_worker_state,,1.0000,1.0000,1.0000,0.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,,ibm-granite/granite-4.0-h-tiny,none,7668682971018341909,available,backend,generate,dynamo,,decode,,,,Current router state of a discovered worker (1 = current state)
+localhost:8000,gauge,dynamo_frontend_worker_last_input_sequence_tokens,tokens,2078.0000,2078.0000,2078.0000,0.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,none,,,,,,,,7668682971018341903,decode,,,,Last observed input sequence tokens per worker
+localhost:8000,gauge,dynamo_frontend_worker_last_input_sequence_tokens,tokens,2078.0000,2078.0000,2078.0000,0.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,none,,,,,,,,7668682971018341905,decode,,,,Last observed input sequence tokens per worker
+localhost:8000,gauge,dynamo_frontend_worker_last_input_sequence_tokens,tokens,2078.0000,2078.0000,2078.0000,0.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,none,,,,,,,,7668682971018341907,decode,,,,Last observed input sequence tokens per worker
+localhost:8000,gauge,dynamo_frontend_worker_last_input_sequence_tokens,tokens,2078.0000,2078.0000,2078.0000,0.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,2078.0000,none,,,,,,,,7668682971018341909,decode,,,,Last observed input sequence tokens per worker
+localhost:8000,gauge,dynamo_frontend_worker_last_inter_token_latency_seconds,seconds,0.0223,0.0056,0.1073,0.0342,0.0057,0.0057,0.0057,0.0057,0.0103,0.0109,0.1036,0.1046,0.1065,none,,,,,,,,7668682971018341903,decode,,,,Last observed inter-token latency per worker (seconds)
+localhost:8000,gauge,dynamo_frontend_worker_last_inter_token_latency_seconds,seconds,0.0359,0.0058,0.1079,0.0445,0.0058,0.0058,0.0058,0.0058,0.0104,0.1014,0.1061,0.1075,0.1079,none,,,,,,,,7668682971018341905,decode,,,,Last observed inter-token latency per worker (seconds)
+localhost:8000,gauge,dynamo_frontend_worker_last_inter_token_latency_seconds,seconds,0.0272,0.0057,0.1040,0.0381,0.0058,0.0058,0.0058,0.0058,0.0105,0.0116,0.1015,0.1026,0.1040,none,,,,,,,,7668682971018341907,decode,,,,Last observed inter-token latency per worker (seconds)
+localhost:8000,gauge,dynamo_frontend_worker_last_inter_token_latency_seconds,seconds,0.0339,0.0059,0.1069,0.0421,0.0059,0.0059,0.0086,0.0086,0.0107,0.0577,0.1041,0.1054,0.1064,none,,,,,,,,7668682971018341909,decode,,,,Last observed inter-token latency per worker (seconds)
+localhost:8000,gauge,dynamo_frontend_worker_last_time_to_first_token_seconds,seconds,0.9261,0.1475,1.5749,0.3209,0.1813,0.4082,0.5588,0.7177,0.9634,1.0652,1.3006,1.4216,1.5685,none,,,,,,,,7668682971018341903,decode,,,,Last observed time to first token per worker (seconds)
+localhost:8000,gauge,dynamo_frontend_worker_last_time_to_first_token_seconds,seconds,0.9311,0.1513,1.6219,0.3908,0.1829,0.4033,0.5501,0.6044,0.7279,1.2933,1.2933,1.3677,1.5945,none,,,,,,,,7668682971018341905,decode,,,,Last observed time to first token per worker (seconds)
+localhost:8000,gauge,dynamo_frontend_worker_last_time_to_first_token_seconds,seconds,1.0526,0.1479,1.8064,0.4011,0.1803,0.4060,0.6751,0.7566,1.2293,1.2293,1.6461,1.6749,1.7723,none,,,,,,,,7668682971018341907,decode,,,,Last observed time to first token per worker (seconds)
+localhost:8000,gauge,dynamo_frontend_worker_last_time_to_first_token_seconds,seconds,0.9541,0.1459,1.8024,0.3787,0.1787,0.4047,0.5982,0.8018,0.9633,0.9880,1.6667,1.6856,1.7643,none,,,,,,,,7668682971018341909,decode,,,,Last observed time to first token per worker (seconds)
+
+Endpoint,Type,Metric,Unit,total,rate,rate_avg,rate_min,rate_max,rate_std,class,reason,worker_type,dynamo_component,dynamo_namespace,router_id,worker_id,endpoint,error_type,model,request_type,status,worker,Description
+localhost:8000,counter,dynamo_frontend_detokenize_token_count,count,7933.0000,740.1752,,,,,,,,,,,,,,,,,,Total tokens detokenized
+localhost:8000,counter,dynamo_frontend_detokenize_total_us,,69296.0000,6465.5470,,,,,,,,,,,,,,,,,,Cumulative detokenization time (microseconds)
+localhost:8000,counter,dynamo_frontend_event_loop_stall,,0.0000,0.0000,,,,,,,,,,,,,,,,,,Number of event loop stalls (delay > 5ms)
+localhost:8000,counter,dynamo_frontend_tokenizer_cache_hits,,128.0000,11.9428,,,,,,,,,,,,,,,,,,Cumulative L1 tokenizer prefix-cache hits
+localhost:8000,counter,dynamo_frontend_tokenizer_cache_misses,,0.0000,0.0000,,,,,,,,,,,,,,,,,,Cumulative L1 tokenizer prefix-cache misses
+localhost:8000,counter,dynamo_tokio_budget_forced_yield,,0.0000,0.0000,,,,,,,,,,,,,,,,,,Number of times tasks were forced to yield after exhausting budget
+localhost:8000,counter,dynamo_tokio_queue_overload_warnings,,0.0000,0.0000,,,,,,,,,,,,,,,,,,Number of warnings for sustained Tokio runnable queue pressure
+localhost:8000,counter,dynamo_transport_tcp_accept_backoff,,0.0000,0.0000,,,,,,,,,,,,,,,,,,Total TCP response-server accept failures caused by descriptor or memory exhaustion
+localhost:8000,counter,dynamo_transport_tcp_bytes_received,,0.0000,0.0000,,,,,,,,,,,,,,,,,,Total bytes received by TCP request client
+localhost:8000,counter,dynamo_transport_tcp_bytes_sent,,0.0000,0.0000,,,,,,,,,,,,,,,,,,Total bytes sent by TCP request client
+localhost:8000,counter,dynamo_transport_tcp_errors,errors,0.0000,0.0000,,,,,,,,,,,,,,,,,,Total TCP request errors (send failure or timeout)
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,0,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,1,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,10,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,100,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,101,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,102,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,103,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,104,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,105,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,106,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,11,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,12,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,13,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,14,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,15,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,16,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,17,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,18,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,19,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,2,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,20,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,21,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,22,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,23,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,24,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,25,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,26,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,27,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,28,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,29,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,3,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,30,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,31,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,32,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,33,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,34,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,35,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,36,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,37,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,38,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,39,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,4,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,40,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,41,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,42,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,43,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,44,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,45,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,46,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,47,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,48,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,49,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,5,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,50,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,51,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,52,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,53,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,54,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,55,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,56,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,57,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,58,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,59,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,6,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,60,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,61,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,62,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,63,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,64,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,65,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,66,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,67,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,68,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,69,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,7,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,70,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,71,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,72,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,73,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,74,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,75,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,76,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,77,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,78,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,79,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,8,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,80,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,81,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,82,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,83,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,84,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,85,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,86,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,87,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,88,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,89,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,9,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,90,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,91,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,92,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,93,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,94,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,95,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,96,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,97,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,98,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_overflow_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,99,Total number of times worker local queue overflowed
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,19.0000,1.7728,,,,,,,,,,,,,,,,,0,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,1,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,10,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,2.0000,0.1866,,,,,,,,,,,,,,,,,100,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,4.0000,0.3732,,,,,,,,,,,,,,,,,101,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,298.0000,27.8044,,,,,,,,,,,,,,,,,102,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,8.0000,0.7464,,,,,,,,,,,,,,,,,103,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,5.0000,0.4665,,,,,,,,,,,,,,,,,104,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,105,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,9.0000,0.8397,,,,,,,,,,,,,,,,,106,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,11,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,12,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,13,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,14,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,15,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,16,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,17,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,18,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,19,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,2,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,20,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,21,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,22,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,23,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,24,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,25,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,26,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,27,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,28,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,29,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,3,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,30,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,31,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,32,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,33,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,34,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,35,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,36,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,37,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,38,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,39,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,4,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,40,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,41,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,42,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,43,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,44,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,45,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,46,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,47,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,48,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,49,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,5,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,50,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,51,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,52,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,53,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,54,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,55,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,56,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,57,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,58,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,59,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,6,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,60,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,61,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,62,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,63,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,64,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,65,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,66,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,67,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,68,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,69,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,7,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,70,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,71,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,72,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,73,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,74,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,75,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,76,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,77,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,78,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,79,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,8,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,1483.0000,138.3688,,,,,,,,,,,,,,,,,80,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,11.0000,1.0263,,,,,,,,,,,,,,,,,81,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,21.0000,1.9594,,,,,,,,,,,,,,,,,82,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,9.0000,0.8397,,,,,,,,,,,,,,,,,83,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,7.0000,0.6531,,,,,,,,,,,,,,,,,84,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,2578.0000,240.5360,,,,,,,,,,,,,,,,,85,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,5.0000,0.4665,,,,,,,,,,,,,,,,,86,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,7.0000,0.6531,,,,,,,,,,,,,,,,,87,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,1627.0000,151.8045,,,,,,,,,,,,,,,,,88,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,15.0000,1.3995,,,,,,,,,,,,,,,,,89,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,9,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,3.0000,0.2799,,,,,,,,,,,,,,,,,90,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,1540.0000,143.6871,,,,,,,,,,,,,,,,,91,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,8.0000,0.7464,,,,,,,,,,,,,,,,,92,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,2074.0000,193.5111,,,,,,,,,,,,,,,,,93,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,12.0000,1.1196,,,,,,,,,,,,,,,,,94,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,2114.0000,197.2432,,,,,,,,,,,,,,,,,95,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,2046.0000,190.8986,,,,,,,,,,,,,,,,,96,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,1.0000,0.0933,,,,,,,,,,,,,,,,,97,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,12.0000,1.1196,,,,,,,,,,,,,,,,,98,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_park_count,count,651.0000,60.7405,,,,,,,,,,,,,,,,,99,Total number of times worker has parked
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,7.0000,0.6531,,,,,,,,,,,,,,,,,0,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,1,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,10,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,1.0000,0.0933,,,,,,,,,,,,,,,,,100,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,1.0000,0.0933,,,,,,,,,,,,,,,,,101,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,75.0000,6.9977,,,,,,,,,,,,,,,,,102,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,1.0000,0.0933,,,,,,,,,,,,,,,,,103,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,4.0000,0.3732,,,,,,,,,,,,,,,,,104,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,105,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,3.0000,0.2799,,,,,,,,,,,,,,,,,106,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,11,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,12,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,13,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,14,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,15,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,16,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,17,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,18,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,19,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,2,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,20,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,21,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,22,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,23,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,24,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,25,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,26,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,27,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,28,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,29,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,3,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,30,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,31,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,32,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,33,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,34,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,35,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,36,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,37,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,38,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,39,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,4,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,40,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,41,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,42,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,43,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,44,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,45,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,46,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,47,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,48,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,49,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,5,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,50,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,51,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,52,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,53,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,54,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,55,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,56,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,57,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,58,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,59,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,6,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,60,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,61,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,62,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,63,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,64,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,65,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,66,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,67,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,68,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,69,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,7,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,70,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,71,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,72,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,73,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,74,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,75,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,76,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,77,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,78,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,79,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,8,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,329.0000,30.6968,,,,,,,,,,,,,,,,,80,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,81,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,13.0000,1.2129,,,,,,,,,,,,,,,,,82,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,3.0000,0.2799,,,,,,,,,,,,,,,,,83,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,2.0000,0.1866,,,,,,,,,,,,,,,,,84,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,624.0000,58.2213,,,,,,,,,,,,,,,,,85,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,1.0000,0.0933,,,,,,,,,,,,,,,,,86,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,1.0000,0.0933,,,,,,,,,,,,,,,,,87,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,325.0000,30.3236,,,,,,,,,,,,,,,,,88,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,4.0000,0.3732,,,,,,,,,,,,,,,,,89,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,0.0000,0.0000,,,,,,,,,,,,,,,,,9,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,2.0000,0.1866,,,,,,,,,,,,,,,,,90,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,285.0000,26.5914,,,,,,,,,,,,,,,,,91,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,18.0000,1.6795,,,,,,,,,,,,,,,,,92,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,501.0000,46.7450,,,,,,,,,,,,,,,,,93,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,10.0000,0.9330,,,,,,,,,,,,,,,,,94,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,459.0000,42.8262,,,,,,,,,,,,,,,,,95,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,477.0000,44.5057,,,,,,,,,,,,,,,,,96,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,1.0000,0.0933,,,,,,,,,,,,,,,,,97,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,4.0000,0.3732,,,,,,,,,,,,,,,,,98,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_tokio_worker_steal_count,count,144.0000,13.4357,,,,,,,,,,,,,,,,,99,Total number of tasks stolen by worker
+localhost:8000,counter,dynamo_frontend_input_tokens,tokens,265984.0000,24817.1906,,,,,,,,,,,,,,ibm-granite/granite-4.0-h-tiny,,,,Total known input tokens of admitted requests
+localhost:8000,counter,dynamo_frontend_input_tokens,tokens,0.0000,0.0000,,,,,,,,,,,,,,unknown_model,,,,Total known input tokens of admitted requests
+localhost:8000,counter,dynamo_frontend_output_tokens,tokens,7945.0000,741.2949,,,,,,,,,,,,,,ibm-granite/granite-4.0-h-tiny,,,,Total number of output tokens generated (updates in real-time)
+localhost:8000,counter,dynamo_frontend_tokenizer_cache_cached_tokens,tokens,265728.0000,24793.3050,,,,,,,,,,,,,,ibm-granite/granite-4.0-h-tiny,,,,Total tokens returned from the L1 tokenizer prefix cache
+localhost:8000,counter,dynamo_frontend_tokenizer_cache_uncached_tokens,tokens,256.0000,23.8857,,,,,,,,,,,,,,ibm-granite/granite-4.0-h-tiny,,,,Total tokens freshly encoded after an L1 tokenizer prefix-cache lookup
+localhost:8000,counter,dynamo_frontend_model_cancellation,,0.0000,0.0000,,,,,,,,,,,,chat_completions,,ibm-granite/granite-4.0-h-tiny,stream,,,Total number of request cancellations
+localhost:8000,counter,dynamo_frontend_requests_started,,128.0000,11.9428,,,,,,,,,,,,chat_completions,,ibm-granite/granite-4.0-h-tiny,stream,,,Total number of LLM requests accepted by the frontend handler
+localhost:8000,counter,dynamo_frontend_requests,requests,128.0000,11.9428,,,,,,,,,,,,chat_completions,,ibm-granite/granite-4.0-h-tiny,stream,success,,Total number of LLM requests processed
+localhost:8000,counter,dynamo_frontend_requests,requests,0.0000,0.0000,,,,,,,,,,,,chat_completions,cancelled,ibm-granite/granite-4.0-h-tiny,stream,error,,Total number of LLM requests processed
+localhost:8000,counter,dynamo_frontend_requests,requests,0.0000,0.0000,,,,,,,,,,,,chat_completions,validation,ibm-granite/granite-4.0-h-tiny,stream,error,,Total number of LLM requests processed
+localhost:8000,counter,dynamo_router_shared_cache_errors,errors,0.0000,0.0000,,,,,,,,,,7668682971018341893,,,,,,,,Total shared cache failures
+localhost:8000,counter,dynamo_component_router_requests,requests,128.0000,11.9428,,,,,,,,backend,dynamo,7668682971018341893,6a6ca2881ea2ae05,,,,,,,Total number of requests processed by the router
+localhost:8000,counter,dynamo_component_router_requests_started,,128.0000,11.9428,,,,,,,,backend,dynamo,7668682971018341893,6a6ca2881ea2ae05,,,,,,,Total number of requests admitted by the router scheduler
+localhost:8000,counter,dynamo_component_router_non_max_overlap_selections,,0.0000,0.0000,,,,,,,prefill,backend,dynamo,7668682971018341893,6a6ca2881ea2ae05,,,,,,,Total admitted prefill scheduler selections with less KV cache overlap than another eligible worker
+localhost:8000,counter,dynamo_frontend_failures,,0.0000,0.0000,,,,,InvalidRequest,request.invalid_argument,,,,,,,,,,,,Total number of terminal semantic request failures
+
+Endpoint,Type,Metric,Unit,count,count_rate,sum,sum_rate,avg,p1_estimate,p5_estimate,p10_estimate,p25_estimate,p50_estimate,p75_estimate,p90_estimate,p95_estimate,p99_estimate,phase,worker_type,dynamo_component,dynamo_namespace,model,router_id,worker_id,operation,stage,Description,buckets
+localhost:8000,histogram,dynamo_frontend_event_loop_delay_seconds,seconds,966,90.1310,1.0542,0.0984,0.0011,0.0000,0.0001,0.0003,0.0008,0.0010,0.0015,0.0024,0.0026,0.0029,,,,,,,,,,Event loop delay canary: drift from 10ms sleep (seconds),0=0;0.001=273;0.005=966;0.01=966;0.025=966;0.05=966;0.1=966;0.25=966;0.5=966;1=966;+Inf=966
+localhost:8000,histogram,dynamo_frontend_template_seconds,seconds,128,11.9428,0.0485,0.0045,0.0004,0.0001,0.0001,0.0001,0.0001,0.0001,0.0002,0.0010,0.0025,0.0038,,,,,,,,,,Template application time in preprocessor (seconds),0.00001=0;0.00005=0;0.0001=12;0.0005=110;0.001=112;0.005=128;0.01=128;0.05=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_tokenize_seconds,seconds,128,11.9428,0.0543,0.0051,0.0004,0.0000,0.0001,0.0001,0.0001,0.0002,0.0003,0.0010,0.0023,0.0037,,,,,,,,,,Tokenization time in preprocessor (seconds),0.0001=4;0.0005=104;0.001=113;0.005=128;0.01=128;0.05=128;0.1=128;0.5=128;1=128;+Inf=128
+localhost:8000,histogram,dynamo_request_plane_queue_seconds,seconds,128,11.9428,0.0109,0.0010,0.0001,0.0000,0.0000,0.0000,0.0000,0.0001,0.0001,0.0002,0.0003,0.0004,,,,,,,,,,Time from generate() entry to send_request() (seconds),0.0001=106;0.0005=128;0.001=128;0.005=128;0.01=128;0.05=128;0.1=128;0.5=128;1=128;+Inf=128
+localhost:8000,histogram,dynamo_request_plane_roundtrip_ttft_seconds,seconds,128,11.9428,138.7396,12.9449,1.0839,0.2429,0.5000,0.5820,0.7652,1.1260,1.3942,1.6066,1.6774,1.7340,,,,,,,,,,Time from send_request() to first response item (seconds),0.001=0;0.005=0;0.01=0;0.025=0;0.05=0;0.1=0;0.25=4;0.5=8;1=60;2.5=128;5=128;+Inf=128
+localhost:8000,histogram,dynamo_request_plane_send_seconds,seconds,128,11.9428,0.0768,0.0072,0.0006,0.0002,0.0002,0.0003,0.0004,0.0005,0.0008,0.0009,0.0009,0.0013,,,,,,,,,,Time for send_request() to complete (seconds),0.0001=0;0.0005=52;0.001=124;0.005=128;0.01=128;0.05=128;0.1=128;0.5=128;1=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_stage_duration_seconds,seconds,128,11.9428,0.1042,0.0097,0.0008,0.0001,0.0001,0.0002,0.0003,0.0004,0.0006,0.0027,0.0036,0.0044,,,,,,,,,preprocess,Pipeline stage duration (seconds),0.0001=0;0.0005=82;0.001=101;0.005=128;0.01=128;0.05=128;0.1=128;0.5=128;1=128;2.5=128;5=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_stage_duration_seconds,seconds,128,11.9428,0.0029,0.0003,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0001,,,,,,,,,route,Pipeline stage duration (seconds),0.0001=128;0.0005=128;0.001=128;0.005=128;0.01=128;0.05=128;0.1=128;0.5=128;1=128;2.5=128;5=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_stage_duration_seconds,seconds,128,11.9428,138.7508,12.9459,1.0840,0.2712,0.5000,0.5815,0.7647,1.1250,1.3932,1.6056,1.6764,1.7331,,,,,,,,,transport_roundtrip,Pipeline stage duration (seconds),0.0001=0;0.0005=0;0.001=0;0.005=0;0.01=0;0.05=0;0.1=0;0.5=8;1=60;2.5=128;5=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_tokenizer_latency_ms,milliseconds,128,11.9428,1.1153,0.1041,0.0087,0.0045,0.0049,0.0053,0.0066,0.0087,0.0108,0.0121,0.0126,0.0129,,,,,,,,detokenize,,Tokenizer latency in milliseconds,0.5=128;1=128;2=128;4=128;8=128;16=128;32=128;64=128;128=128;256=128;512=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_tokenizer_latency_ms,milliseconds,128,11.9428,53.8813,5.0273,0.4209,0.0856,0.0963,0.1097,0.1498,0.2167,0.2836,1.1599,1.6891,2.8399,,,,,,,,tokenize,,Tokenizer latency in milliseconds,0.5=104;1=113;2=125;4=128;8=128;16=128;32=128;64=128;128=128;256=128;512=128;+Inf=128
+localhost:8000,histogram,dynamo_router_overhead_block_hashing_ms,milliseconds,0,,,,,,,,,,,,,,,,,,,7668682971018341893,,,,Time spent computing block hashes in milliseconds,0.001=0;0.002=0;0.004=0;0.008=0;0.016=0;0.032=0;0.064=0;0.128=0;0.256=0;0.512=0;1.024=0;2.048=0;4.096=0;8.192=0;16.384=0;+Inf=0
+localhost:8000,histogram,dynamo_router_overhead_indexer_find_matches_ms,milliseconds,0,,,,,,,,,,,,,,,,,,,7668682971018341893,,,,Time spent in indexer find_matches in milliseconds,0.01=0;0.03=0;0.09=0;0.27=0;0.81=0;2.43=0;7.290000000000001=0;21.870000000000005=0;65.61000000000001=0;196.83000000000004=0;590.4900000000001=0;1771.4700000000003=0;5314.410000000001=0;15943.230000000003=0;47829.69000000001=0;143489.07000000004=0;430467.2100000001=0;+Inf=0
+localhost:8000,histogram,dynamo_router_overhead_scheduling_ms,milliseconds,0,,,,,,,,,,,,,,,,,,,7668682971018341893,,,,Time spent in scheduler worker selection in milliseconds,0.01=0;0.03=0;0.09=0;0.27=0;0.81=0;2.43=0;7.290000000000001=0;21.870000000000005=0;65.61000000000001=0;196.83000000000004=0;590.4900000000001=0;1771.4700000000003=0;5314.410000000001=0;15943.230000000003=0;47829.69000000001=0;143489.07000000004=0;430467.2100000001=0;+Inf=0
+localhost:8000,histogram,dynamo_router_overhead_seq_hashing_ms,milliseconds,0,,,,,,,,,,,,,,,,,,,7668682971018341893,,,,Time spent computing sequence hashes in milliseconds,0.001=0;0.002=0;0.004=0;0.008=0;0.016=0;0.032=0;0.064=0;0.128=0;0.256=0;0.512=0;1.024=0;2.048=0;4.096=0;8.192=0;16.384=0;+Inf=0
+localhost:8000,histogram,dynamo_router_overhead_shared_cache_query_ms,milliseconds,0,,,,,,,,,,,,,,,,,,,7668682971018341893,,,,Time spent querying the shared KV cache in milliseconds,0.01=0;0.03=0;0.09=0;0.27=0;0.81=0;2.43=0;7.290000000000001=0;21.870000000000005=0;65.61000000000001=0;196.83000000000004=0;590.4900000000001=0;1771.4700000000003=0;5314.410000000001=0;15943.230000000003=0;47829.69000000001=0;143489.07000000004=0;430467.2100000001=0;+Inf=0
+localhost:8000,histogram,dynamo_router_overhead_total_ms,milliseconds,0,,,,,,,,,,,,,,,,,,,7668682971018341893,,,,Total routing overhead per request in milliseconds,0.01=0;0.03=0;0.09=0;0.27=0;0.81=0;2.43=0;7.290000000000001=0;21.870000000000005=0;65.61000000000001=0;196.83000000000004=0;590.4900000000001=0;1771.4700000000003=0;5314.410000000001=0;15943.230000000003=0;47829.69000000001=0;143489.07000000004=0;430467.2100000001=0;+Inf=0
+localhost:8000,histogram,dynamo_frontend_audio_per_request,,128,11.9428,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,ibm-granite/granite-4.0-h-tiny,,,,,Number of audio_url content parts per request,0=128;1=128;2=128;3=128;4=128;5=128;6=128;7=128;8=128;9=128;10=128;20=128;30=128;40=128;50=128;100=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_cached_tokens,tokens,128,11.9428,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,ibm-granite/granite-4.0-h-tiny,,,,,Number of cached tokens (prefix cache hits) per request,0=128;100=128;210=128;430=128;870=128;1800=128;3600=128;7400=128;15000=128;31000=128;63000=128;130000=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_image_tokens_per_request,,0,,,,,,,,,,,,,,,,,,ibm-granite/granite-4.0-h-tiny,,,,,Calculated image-placeholder token count per image-bearing request; recorded from the response path only when every image resolves and processor overrides are absent,4=0;8=0;16=0;32=0;64=0;128=0;256=0;512=0;1024=0;2048=0;4096=0;8192=0;16384=0;32768=0;65536=0;+Inf=0
+localhost:8000,histogram,dynamo_frontend_images_per_request,,128,11.9428,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,ibm-granite/granite-4.0-h-tiny,,,,,Number of image_url content parts per request,0=128;1=128;2=128;3=128;4=128;5=128;6=128;7=128;8=128;9=128;10=128;20=128;30=128;40=128;50=128;100=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_input_sequence_tokens,tokens,128,11.9428,265984.0000,24817.1906,2078.0000,1800.0000,1800.0000,1800.0000,1800.0000,1970.5352,2417.0195,2684.9102,2774.2070,2845.6445,,,,,ibm-granite/granite-4.0-h-tiny,,,,,Input sequence length in tokens,0=0;100=0;210=0;430=0;870=0;1800=0;3600=128;7400=128;15000=128;31000=128;63000=128;130000=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_inter_token_latency_seconds,seconds,7817,729.3521,114.9805,10.7281,0.0147,0.0059,0.0068,0.0071,0.0080,0.0094,0.0108,0.0110,0.0196,0.1200,,,,,ibm-granite/granite-4.0-h-tiny,,,,,Inter-token latency in seconds,0=0;0.0018=0;0.0033=0;0.0059=83;0.011=7162;0.02=7485;0.035=7485;0.064=7605;0.12=7759;0.21=7762;0.38=7800;0.69=7817;1.2=7817;2.3=7817;4.1=7817;7.4=7817;13=7817;24=7817;44=7817;80=7817;+Inf=7817
+localhost:8000,histogram,dynamo_frontend_output_sequence_tokens,tokens,128,11.9428,7945.0000,741.2949,62.0703,29.4915,32.1510,35.4753,45.4485,62.0703,78.6922,88.6653,91.9896,94.6491,,,,,ibm-granite/granite-4.0-h-tiny,,,,,Output sequence length in tokens,0=0;100=128;210=128;430=128;880=128;1800=128;3700=128;7600=128;16000=128;32000=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_request_duration_seconds,seconds,128,11.9428,254.0230,23.7012,1.9846,0.4783,0.6590,0.8850,1.5629,2.0000,2.5176,2.8086,2.9119,2.9946,,,,,ibm-granite/granite-4.0-h-tiny,,,,,Duration of LLM requests,0=0;2=69;4=128;8=128;16=128;32=128;64=128;130=128;260=128;510=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_time_to_first_token_seconds,seconds,128,11.9428,138.9056,12.9604,1.0852,0.2542,0.5424,0.5890,0.7304,1.1288,1.3983,1.6113,1.6823,1.7391,,,,,ibm-granite/granite-4.0-h-tiny,,,,,Time to first token in seconds,0=0;0.0022=0;0.0047=0;0.01=0;0.022=0;0.047=0;0.1=0;0.22=0;0.47=4;1=60;2.2=128;4.7=128;10=128;22=128;48=128;100=128;220=128;480=128;+Inf=128
+localhost:8000,histogram,dynamo_frontend_videos_per_request,,128,11.9428,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,,,,,ibm-granite/granite-4.0-h-tiny,,,,,Number of video_url content parts per request,0=128;1=128;2=128;3=128;4=128;5=128;6=128;7=128;8=128;9=128;10=128;20=128;30=128;40=128;50=128;100=128;+Inf=128
+localhost:8000,histogram,dynamo_component_router_inter_token_latency_seconds,seconds,128,11.9428,1.8925,0.1766,0.0148,0.0067,0.0073,0.0081,0.0105,0.0144,0.0189,0.0217,0.0227,0.0234,,,backend,dynamo,,7668682971018341893,6a6ca2881ea2ae05,,,Average inter-token latency observed at the router,0=0;0.0019=0;0.0035=0;0.0067=1;0.013=51;0.024=127;0.045=128;0.084=128;0.16=128;0.3=128;0.56=128;1.1=128;2=128;+Inf=128
+localhost:8000,histogram,dynamo_component_router_kv_hit_rate,ratio,0,,,,,,,,,,,,,,,,backend,dynamo,,7668682971018341893,6a6ca2881ea2ae05,,,Predicted KV cache hit rate at routing time (0.0-1.0),0=0;0.05=0;0.1=0;0.15000000000000002=0;0.2=0;0.25=0;0.30000000000000004=0;0.35000000000000003=0;0.4=0;0.45=0;0.5=0;0.55=0;0.6000000000000001=0;0.65=0;0.7000000000000001=0;0.75=0;0.8=0;0.8500000000000001=0;0.9=0;0.9500000000000001=0;1=0;+Inf=0
+localhost:8000,histogram,dynamo_component_router_kv_transfer_estimated_latency_seconds,seconds,0,,,,,,,,,,,,,,,,backend,dynamo,,7668682971018341893,6a6ca2881ea2ae05,,,Upper-bound estimation of KV cache transfer latency in disaggregated serving (prefill_complete to first_token),0=0;0.0019=0;0.0037=0;0.0072=0;0.014=0;0.027=0;0.052=0;0.1=0;0.19=0;0.37=0;0.72=0;1.4=0;2.7=0;5.2=0;10=0;+Inf=0
+localhost:8000,histogram,dynamo_component_router_output_sequence_tokens,tokens,128,11.9428,7945.0000,741.2949,62.0703,29.4915,32.1510,35.4753,45.4485,62.0703,78.6922,88.6653,91.9896,94.6491,,,backend,dynamo,,7668682971018341893,6a6ca2881ea2ae05,,,Output sequence length in tokens observed at the router,0=0;100=128;210=128;430=128;880=128;1800=128;3700=128;7600=128;16000=128;32000=128;+Inf=128
+localhost:8000,histogram,dynamo_component_router_shared_cache_beyond_blocks,blocks,0,,,,,,,,,,,,,,,,backend,dynamo,,7668682971018341893,6a6ca2881ea2ae05,,,Shared cache blocks beyond device overlap for the selected worker,1=0;2=0;4=0;8=0;16=0;32=0;64=0;128=0;256=0;512=0;1024=0;2048=0;+Inf=0
+localhost:8000,histogram,dynamo_component_router_shared_cache_hit_rate,ratio,0,,,,,,,,,,,,,,,,backend,dynamo,,7668682971018341893,6a6ca2881ea2ae05,,,Fraction of request blocks found in the shared KV cache (0.0-1.0),0=0;0.05=0;0.1=0;0.15000000000000002=0;0.2=0;0.25=0;0.30000000000000004=0;0.35000000000000003=0;0.4=0;0.45=0;0.5=0;0.55=0;0.6000000000000001=0;0.65=0;0.7000000000000001=0;0.75=0;0.8=0;0.8500000000000001=0;0.9=0;0.9500000000000001=0;1=0;+Inf=0
+localhost:8000,histogram,dynamo_component_router_time_to_first_token_seconds,seconds,128,11.9428,138.8937,12.9592,1.0851,0.2542,0.5424,0.5889,0.7302,1.1287,1.3981,1.6112,1.6822,1.7390,,,backend,dynamo,,7668682971018341893,6a6ca2881ea2ae05,,,Time to first token observed at the router,0=0;0.0022=0;0.0047=0;0.01=0;0.022=0;0.047=0;0.1=0;0.22=0;0.47=4;1=60;2.2=128;4.7=128;10=128;22=128;48=128;100=128;220=128;480=128;+Inf=128
+localhost:8000,histogram,dynamo_component_router_overlap_blocks_lost,,0,,,,,,,,,,,,,,,prefill,backend,dynamo,,7668682971018341893,6a6ca2881ea2ae05,,,Difference in effective KV cache overlap between the highest-overlap eligible prefill worker and selected worker,0.25=0;0.5=0;1=0;2=0;4=0;8=0;16=0;32=0;64=0;128=0;256=0;512=0;1024=0;2048=0;4096=0;8192=0;+Inf=0
+localhost:8000,histogram,dynamo_component_router_input_sequence_tokens,tokens,128,11.9428,265984.0000,24817.1906,2078.0000,1800.0000,1800.0000,1800.0000,1800.0000,1970.5352,2417.0195,2684.9102,2774.2070,2845.6445,aggregated,,backend,dynamo,ibm-granite/granite-4.0-h-tiny,7668682971018341893,6a6ca2881ea2ae05,,,Input sequence length in tokens observed at the router,0=0;100=0;210=0;430=0;870=0;1800=0;3600=128;7400=128;15000=128;31000=128;63000=128;130000=128;+Inf=128

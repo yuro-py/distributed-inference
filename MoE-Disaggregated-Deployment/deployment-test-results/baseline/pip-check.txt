@@ -1,0 +1,5 @@
+numba 0.65.1 has requirement numpy<2.5,>=1.22, but you have numpy 2.5.5.
+sglang 0.5.23 has requirement tokenizers==0.23.2, but you have tokenizers 0.23.3.
+ai-dynamo-runtime 1.7.1 has requirement pydantic<=2.13.5,>=2.10.6, but you have pydantic 2.14.4.
+aiperf 0.15.0 has requirement huggingface-hub<2.0,>=0.34.0, but you have huggingface-hub 2.8.0.
+aiperf 0.15.0 has requirement rich~=14.1.0, but you have rich 15.0.0.

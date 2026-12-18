@@ -1,0 +1,2 @@
+{"session_id":"w1-root","turns":[{"in_text_tokens":128,"max_tokens":32,"spawns":[{"children":["w1-subagent"],"join_at":2}]},{"in_text_tokens":32,"max_tokens":32},{"in_text_tokens":32,"max_tokens":32}]}
+{"session_id":"w1-subagent","turns":[{"in_text_tokens":64,"max_tokens":32},{"in_text_tokens":32,"max_tokens":32}]}
